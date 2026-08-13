@@ -21,7 +21,20 @@ If everything else fails (store listing, diagnostics, polish), that one thing mu
 
 ### Validated
 
-(None yet — ship to validate)
+**Engineering**
+
+- [x] Written in TypeScript with a real build pipeline and no `any` escape hatches —
+      `npm run build` chains local + store builds and three hand-rolled verification gates
+      into one command; ESLint's `strictTypeChecked` enforces no `any` in first-party code.
+      *Validated in Phase 1: Build Skeleton and Packaging Spine*
+
+**Distribution**
+
+- [x] Requests exactly two permissions (`storage`, `declarativeNetRequest`) and one host
+      permission (`*://*.youtube.com/*`) — enforced at build time by `verify-dist.mjs` and
+      `lint-permissions.mjs`, not just by manifest authoring intent. The store build carries
+      no `key` field; the local build does, for a stable unpacked extension ID.
+      *Validated in Phase 1: Build Skeleton and Packaging Spine*
 
 ### Active
 
@@ -52,7 +65,6 @@ If everything else fails (store listing, diagnostics, polish), that one thing mu
 
 **Engineering**
 
-- [ ] Written in TypeScript with a real build pipeline and no `any` escape hatches
 - [ ] Ad-decision logic is a pure function with no DOM and no `chrome.*` imports
 - [ ] That decision logic is unit tested
 - [ ] DOM selectors live in one registry, not scattered across call sites
@@ -64,8 +76,6 @@ If everything else fails (store listing, diagnostics, polish), that one thing mu
 
 - [ ] Ships as a Chrome Web Store listing, published early and updated in small diffs
 - [ ] Ships as a GitHub zip release with Load-unpacked instructions
-- [ ] Requests exactly two permissions (`storage`, `declarativeNetRequest`) and one host
-      permission (`*://*.youtube.com/*`)
 
 ### Out of Scope
 
@@ -184,4 +194,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-13 after research corrections*
+*Last updated: 2026-08-14 after Phase 1 (Build Skeleton and Packaging Spine) completion*
