@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+
+# Agent tooling scratch
+.agents/
+.codex/
+.cursor/
+.hermes/
