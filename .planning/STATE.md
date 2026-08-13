@@ -16,10 +16,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-08-13)
+See: .planning/PROJECT.md (updated 2026-08-14)
 
 **Core value:** A YouTube video plays start to finish without an ad interrupting it — reliably, on the watch page, every time.
-**Current focus:** Phase 01 — build-skeleton-and-packaging-spine
+**Current focus:** Phase 2 — pure-decision-core-and-selector-registry
 
 ## Current Position
 
@@ -91,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-13T19:51:09.642Z
-Stopped at: Completed 01-06-PLAN.md
+Last session: 2026-08-14
+Stopped at: Phase 1 complete, ready to plan Phase 2
 Resume file: None
