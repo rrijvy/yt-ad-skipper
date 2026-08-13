@@ -48,7 +48,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Type-checking passes under `strict` with no `any` in first-party code, and the build fails if either regresses.
   4. The MAIN-world entry point bundles to a single self-contained IIFE with no code splitting and no runtime ES imports, proven while it is still deliberately empty.
   5. A bundle scan proves the shipped code issues zero outbound network calls — no `fetch`, XHR, `sendBeacon` or WebSocket anywhere in first-party or vendored code.
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Package legitimacy approval gate (blocking checkpoint before first `npm install`)
+- [ ] 01-02-PLAN.md — Toolchain scaffold and dual-build tracer (manifest.config.ts, vite.config.ts, tsconfig split, source stubs, proven dual-manifest divergence)
+- [ ] 01-03-PLAN.md — Manifest & permission invariant gate (verify-dist.mjs + lint-permissions.mjs, TDD)
+- [ ] 01-04-PLAN.md — Bundle integrity scans (scan-network.mjs + MAIN-world IIFE purity check, TDD)
+- [ ] 01-05-PLAN.md — Wire verification gate into npm run build + enforce strict/no-explicit-any via ESLint
+- [ ] 01-06-PLAN.md — Manual verification: Load unpacked + Windows HMR spike
 
 Notes:
 - Stack is pinned: CRXJS 2.7.1 + Vite 8.2.1 + TypeScript 6.0.3, ESLint flat config with `strictTypeChecked`.
