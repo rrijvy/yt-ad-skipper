@@ -9,3 +9,4 @@ dist/
 .codex/
 .cursor/
 .hermes/
+.claude/
