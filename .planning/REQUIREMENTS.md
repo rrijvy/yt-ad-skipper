@@ -105,17 +105,77 @@ Deferred. Tracked but not in the current roadmap.
 
 ## Traceability
 
-Populated during roadmap creation.
+Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| _pending roadmap_ | — | — |
+| SKIP-01 | Phase 3 | Pending |
+| SKIP-02 | Phase 3 | Pending |
+| SKIP-03 | Phase 3 | Pending |
+| SKIP-04 | Phase 3 | Pending |
+| SKIP-05 | Phase 3 | Pending |
+| SKIP-06 | Phase 3 | Pending |
+| SKIP-07 | Phase 3 | Pending |
+| SURF-01 | Phase 6 | Pending |
+| SURF-02 | Phase 6 | Pending |
+| SURF-03 | Phase 6 | Pending |
+| SURF-04 | Phase 6 | Pending |
+| SURF-05 | Phase 6 | Pending |
+| SAFE-01 | Phase 3 | Pending |
+| SAFE-02 | Phase 3 | Pending |
+| SAFE-03 | Phase 3 | Pending |
+| SAFE-04 | Phase 3 | Pending |
+| SAFE-05 | Phase 3 | Pending |
+| SAFE-06 | Phase 3 | Pending |
+| SAFE-07 | Phase 3 | Pending |
+| SAFE-08 | Phase 7 | Pending |
+| CTRL-01 | Phase 4 | Pending |
+| CTRL-02 | Phase 4 | Pending |
+| CTRL-03 | Phase 7 | Pending |
+| CTRL-04 | Phase 7 | Pending |
+| CTRL-05 | Phase 4 | Pending |
+| CTRL-06 | Phase 4 | Pending |
+| ENG-01 | Phase 1 | Pending |
+| ENG-02 | Phase 1 | Pending |
+| ENG-03 | Phase 2 | Pending |
+| ENG-04 | Phase 2 | Pending |
+| ENG-05 | Phase 2 | Pending |
+| ENG-06 | Phase 2 | Pending |
+| ENG-07 | Phase 3 | Pending |
+| ENG-08 | Phase 7 | Pending |
+| DIST-01 | Phase 5 | Pending |
+| DIST-02 | Phase 1 | Pending |
+| DIST-03 | Phase 1 | Pending |
+| DIST-04 | Phase 5 | Pending |
+| DIST-05 | Phase 5 | Pending |
+| DIST-06 | Phase 5 | Pending |
+| DIST-07 | Phase 1 | Pending |
+| EXPR-01 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 45 total
-- Mapped to phases: 0
-- Unmapped: 45 ⚠️
+- v1 requirements: 42 total
+- Mapped to phases: 42
+- Unmapped: 0
+
+*Count corrected during roadmap creation: this section previously said 45. Counting the
+actual REQ-IDs gives 42 (SKIP 7, SURF 5, SAFE 8, CTRL 6, ENG 8, DIST 7, EXPR 1). No
+requirement text was added or removed.*
+
+**By phase:**
+
+| Phase | Requirements | Count |
+|-------|--------------|-------|
+| 1. Build Skeleton and Packaging Spine | ENG-01, ENG-02, DIST-02, DIST-03, DIST-07 | 5 |
+| 2. Pure Decision Core and Selector Registry | ENG-03, ENG-04, ENG-05, ENG-06 | 4 |
+| 3. Skip Core | SKIP-01..07, SAFE-01..07, ENG-07 | 15 |
+| 4. Settings, Popup, and Service Worker | CTRL-01, CTRL-02, CTRL-05, CTRL-06 | 4 |
+| 5. First Store Publish and GitHub Release | DIST-01, DIST-04, DIST-05, DIST-06 | 4 |
+| 6. Network and Cosmetic Layers | SURF-01..05 | 5 |
+| 7. Enforcement Dialog, Detection Experiment, v1 Close-out | SAFE-08, CTRL-03, CTRL-04, EXPR-01, ENG-08 | 5 |
+
+v2 requirements (ZERO-01, ZERO-02, ZERO-03, VIS-01, VIS-02) are deliberately unmapped —
+they belong to a later milestone.
 
 ---
 *Requirements defined: 2026-08-13*
-*Last updated: 2026-08-13 after initial definition*
+*Last updated: 2026-08-13 after roadmap creation*
