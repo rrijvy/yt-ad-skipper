@@ -77,6 +77,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 01-05] Vite's modulepreload polyfill removed via build.modulePreload: false — it was the source of the fetch( call scan-network.mjs flagged in Plan 01-04, and provides no benefit for a Chrome 111+-only, single-popup-entry extension
 - [Phase ?]: [Phase 01-06] Both manual verification checkpoints (Load unpacked, Windows HMR spike) approved by direct human observation; Windows/CRXJS/Vite-8 HMR risk is now CLEARED, not just downgraded
 - [Phase ?]: [Phase 01-06] npm run dev writes its live output to plain dist/, distinct from dist/local/ (the one-shot build:local snapshot) -- loading dist/local/ while npm run dev is running silently defeats HMR with no error
+- [Phase 02 planning]: The selector-literal ESLint regex (in eslint.config.mjs, restricting raw selector strings to src/content/selectors/registry.ts) is a living pattern, not a one-time artifact -- Phase 3+ will add new selector families that must match or extend it. Whoever touches selectors in a later phase should check this rule still covers the new call sites, not just add code that happens to pass it.
 
 ### Pending Todos
 
