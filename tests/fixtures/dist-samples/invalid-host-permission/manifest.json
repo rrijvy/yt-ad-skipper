@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "YT Ad Skipper",
+  "version": "0.1.0",
+  "key": "AAAA",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["*://*.google.com/*"]
+}
