@@ -1,0 +1,47 @@
+/*
+ * Cosmetic hiding of static ad slots on the watch page.
+ * Every rule is scoped to html:not(.ytskip-off) so the popup toggle can
+ * disable all of it by putting the class on <html>.
+ *
+ * Deliberately NOT hidden:
+ *   .ytp-paid-content-overlay — that is the "Includes paid promotion"
+ *   disclosure, not an ad. Suppressing it hides information the viewer is
+ *   entitled to and has no ad-blocking value.
+ *
+ * Overlay banner ads (.ytp-ad-overlay-*) were discontinued by Google in
+ * April 2023. The selectors are gone; the live player ad surfaces are the
+ * product shelf, suggested-action chips, and the companion slot.
+ */
+
+html:not(.ytskip-off) ytd-ad-slot-renderer,
+html:not(.ytskip-off) ytd-display-ad-renderer,
+html:not(.ytskip-off) ytd-promoted-sparkles-web-renderer,
+html:not(.ytskip-off) ytd-promoted-video-renderer,
+html:not(.ytskip-off) ytd-compact-promoted-video-renderer,
+html:not(.ytskip-off) ytd-in-feed-ad-layout-renderer,
+html:not(.ytskip-off) ytd-banner-promo-renderer,
+html:not(.ytskip-off) ytd-statement-banner-renderer,
+html:not(.ytskip-off) ytd-primetime-promo-renderer,
+html:not(.ytskip-off) ytd-player-legacy-desktop-watch-ads-renderer,
+html:not(.ytskip-off) #player-ads,
+html:not(.ytskip-off) .ytd-companion-slot-renderer,
+html:not(.ytskip-off) .ytp-featured-product,
+html:not(.ytskip-off) .ytp-suggested-action {
+  display: none !important;
+}
+
+/* Watch-page right rail: ad cards sit inside otherwise-normal list items,
+   so hiding only the inner slot leaves an empty gap. */
+html:not(.ytskip-off) ytd-item-section-renderer:has(> #contents > ytd-ad-slot-renderer),
+html:not(.ytskip-off) ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer) {
+  display: none !important;
+}
+
+/* The anti-adblock enforcement dialog and its backdrop.
+   Hidden only when the separate dismissal toggle is on — content.js adds
+   .ytskip-dismiss-enforcement to <html> for that. */
+html.ytskip-dismiss-enforcement:not(.ytskip-off) tp-yt-paper-dialog:has(ytd-enforcement-message-view-model),
+html.ytskip-dismiss-enforcement:not(.ytskip-off) ytd-enforcement-message-view-model,
+html.ytskip-dismiss-enforcement:not(.ytskip-off) tp-yt-iron-overlay-backdrop[opened] {
+  display: none !important;
+}

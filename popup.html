@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>YT Ad Skipper</title>
+  </head>
+  <body>
+    <header>
+      <span class="dot" id="statusDot"></span>
+      <h1>YT Ad Skipper</h1>
+    </header>
+
+    <section class="toggles">
+      <label class="row master">
+        <span>Extension enabled</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+
+      <label class="row">
+        <span>Skip video ads</span>
+        <input type="checkbox" id="skipVideoAds" />
+      </label>
+
+      <label class="row">
+        <span>Hide promoted slots</span>
+        <input type="checkbox" id="hideStatic" />
+      </label>
+
+      <label class="row">
+        <span>Block third-party ad hosts</span>
+        <input type="checkbox" id="blockRequests" />
+      </label>
+
+      <label class="row">
+        <span>
+          Dismiss anti-adblock dialog
+          <small>Off is safer — dismissing it is what YouTube looks for.</small>
+        </span>
+        <input type="checkbox" id="dismissEnforcement" />
+      </label>
+    </section>
+
+    <footer>Reload the YouTube tab after changing a setting.</footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
