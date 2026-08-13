@@ -5,8 +5,8 @@ milestone_name: milestone
 current_phase: 01
 current_phase_name: build-skeleton-and-packaging-spine
 status: unknown
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-08-13T19:08:25.854Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-08-13T19:09:01.493Z"
 progress:
   total_phases: 1
   completed_phases: 0
@@ -55,6 +55,7 @@ Plan: 5 of 6
 | Phase 01 P01 | 1min | 1 tasks | 0 files |
 | Phase 01 P02 | 15min | 1 tasks | 14 files |
 | Phase 01 P03 | 2min | 2 tasks | 14 files |
+| Phase 01 P04 | 8min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,7 @@ Recent decisions affecting current work:
 - [Phase 01]: Approved the phase-1 npm dependency set (5 OK / 6 SUS-too-new / 0 SLOP) — unblocks Plan 01-02's npm install
 - [Phase 01-02]: Vite 8 reserves the mode name 'local' (.env.local conflict) — renamed internal --mode value to 'unpacked', kept build:local script name and dist/local outDir unchanged
 - [Phase ?]: [Phase 01-03] Declared-but-unused chrome.* permission is a warning not an error in lint-permissions.mjs, since this phase's stubs are empty (export {};)
+- [Phase ?]: [Phase 01-04] scan-network.mjs found a real fetch( call in Vite's modulepreload polyfill inside dist output — non-blocking, deferred to 01-05's npm run verify wiring to triage
 
 ### Pending Todos
 
@@ -86,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-13T19:08:25.839Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-08-13T19:09:01.476Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
