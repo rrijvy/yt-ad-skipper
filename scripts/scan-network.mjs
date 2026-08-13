@@ -28,3 +28,37 @@ export function scanNetwork(distDir) {
   }
   return errors;
 }
+
+export function checkMainWorldIife(distDir, iifeFileNameHint = 'interceptor') {
+  const errors = [];
+  const candidates = walkJsFiles(distDir).filter((f) => f.includes(iifeFileNameHint));
+  if (candidates.length === 0) {
+    errors.push(`${distDir}: no emitted file matching '${iifeFileNameHint}' found`);
+    return errors;
+  }
+  for (const file of candidates) {
+    const content = readFileSync(file, 'utf8');
+    if (/\bimport\s|\bexport\s*\{/.test(content)) {
+      errors.push(`${file}: contains a cross-chunk module reference — not a standalone IIFE bundle`);
+    }
+  }
+  return errors;
+}
+
+export function runGate() {
+  const errors = [
+    ...scanNetwork('dist/local'),
+    ...scanNetwork('dist/store'),
+    ...checkMainWorldIife('dist/local'),
+    ...checkMainWorldIife('dist/store'),
+  ];
+  if (errors.length > 0) {
+    console.error('scan-network FAILED:\n' + errors.map((e) => `  - ${e}`).join('\n'));
+    process.exit(1);
+  }
+  console.log('scan-network OK');
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  runGate();
+}
