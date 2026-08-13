@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 01
 current_phase_name: build-skeleton-and-packaging-spine
 status: unknown
-stopped_at: Completed 01-05-PLAN.md
-last_updated: "2026-08-13T19:20:18.045Z"
+stopped_at: Completed 01-06-PLAN.md
+last_updated: "2026-08-13T19:51:09.660Z"
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -57,6 +57,7 @@ Plan: 6 of 6
 | Phase 01 P03 | 2min | 2 tasks | 14 files |
 | Phase 01 P04 | 8min | 2 tasks | 9 files |
 | Phase 01 P05 | 25min | 2 tasks | 9 files |
+| Phase 01 P06 | 20min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 01-04] scan-network.mjs found a real fetch( call in Vite's modulepreload polyfill inside dist output — non-blocking, deferred to 01-05's npm run verify wiring to triage
 - [Phase ?]: [Phase 01-05] npm run build is now the single ground-truth command for ENG-01/ENG-02/DIST-07; skipLibCheck: true added to handle @crxjs/vite-plugin's undeclared type-fest dependency and Node-ambient .d.ts noise without installing unneeded packages
 - [Phase ?]: [Phase 01-05] Vite's modulepreload polyfill removed via build.modulePreload: false — it was the source of the fetch( call scan-network.mjs flagged in Plan 01-04, and provides no benefit for a Chrome 111+-only, single-popup-entry extension
+- [Phase ?]: [Phase 01-06] Both manual verification checkpoints (Load unpacked, Windows HMR spike) approved by direct human observation; Windows/CRXJS/Vite-8 HMR risk is now CLEARED, not just downgraded
+- [Phase ?]: [Phase 01-06] npm run dev writes its live output to plain dist/, distinct from dist/local/ (the one-shot build:local snapshot) -- loading dist/local/ while npm run dev is running silently defeats HMR with no error
 
 ### Pending Todos
 
@@ -84,13 +87,12 @@ None yet.
 ### Blockers/Concerns
 
 - **Re-plan triggers, not patch triggers.** If the `ad-showing` class stops appearing (server-side ad insertion) or a seek gets snapped back (GAM DAI), neither v1 nor v2 survives as designed. Watch for both from Phase 3 onward.
-- **Phase 1 research flag.** CRXJS docs are partially 404 and Vite 8 support is very fresh (two open issues, removed Windows CI lint job). Validate `npm run dev` with HMR against real YouTube on Windows before committing the phase.
 - **Phase 5 research flag.** The 2026-08-01 Limited Use enforcement is new with no case reports; load-unpacked auto-disable behaviour in recent Chrome is single-source. Verify before writing install instructions.
 - **Phase 7 research flag.** The enforcement dialog is undocumented, staged per account and region, and detection scripts rotate. Any single observation is one sample.
 - **Prototype at repo root is a reference, not a base.** It gets deleted in Phase 7 once nothing references it.
 
 ## Session Continuity
 
-Last session: 2026-08-13T19:20:18.028Z
-Stopped at: Completed 01-05-PLAN.md
+Last session: 2026-08-13T19:51:09.642Z
+Stopped at: Completed 01-06-PLAN.md
 Resume file: None

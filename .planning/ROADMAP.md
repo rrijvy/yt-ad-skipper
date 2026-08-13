@@ -52,7 +52,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The MAIN-world entry point bundles to a single self-contained IIFE with no code splitting and no runtime ES imports, proven while it is still deliberately empty.
   5. A bundle scan proves the shipped code issues zero outbound network calls — no `fetch`, XHR, `sendBeacon` or WebSocket anywhere in first-party or vendored code.
 
-**Plans**: 5/6 plans executed
+**Plans**: 6/6 plans executed
 
 Plans:
 
@@ -61,7 +61,7 @@ Plans:
 - [x] 01-03-PLAN.md — Manifest & permission invariant gate (verify-dist.mjs + lint-permissions.mjs, TDD)
 - [x] 01-04-PLAN.md — Bundle integrity scans (scan-network.mjs + MAIN-world IIFE purity check, TDD)
 - [x] 01-05-PLAN.md — Wire verification gate into npm run build + enforce strict/no-explicit-any via ESLint
-- [ ] 01-06-PLAN.md — Manual verification: Load unpacked + Windows HMR spike
+- [x] 01-06-PLAN.md — Manual verification: Load unpacked + Windows HMR spike
 
 Notes:
 
@@ -289,7 +289,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Build Skeleton and Packaging Spine | 5/6 | In Progress|  |
+| 1. Build Skeleton and Packaging Spine | 6/6 | In Progress|  |
 | 2. Pure Decision Core and Selector Registry | 0/TBD | Not started | - |
 | 3. Skip Core | 0/TBD | Not started | - |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
