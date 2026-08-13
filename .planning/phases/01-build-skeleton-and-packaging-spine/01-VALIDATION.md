@@ -1,9 +1,9 @@
 ---
 phase: 1
 slug: build-skeleton-and-packaging-spine
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: ready
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-08-14
 ---
 
@@ -38,28 +38,30 @@ created: 2026-08-14
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| TBD | TBD | TBD | ENG-01 | build-script | `npm run build && test -f dist/local/manifest.json` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | ENG-01 (manual half) | manual | N/A — `checkpoint:human-verify` in Chrome (Load unpacked, no console errors) | N/A, inherently manual | ⬜ pending |
-| TBD | TBD | TBD | ENG-02 | type-check + lint | `npm run typecheck && npm run lint` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | DIST-02 | unit (wraps `verify-dist.mjs`) | `npx vitest run tests/build/verify-dist.test.ts` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | DIST-03 | unit (wraps `verify-dist.mjs`) | `npx vitest run tests/build/verify-dist.test.ts` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | DIST-07 | build-script | `npm run build && test -d dist/local && test -f release/*.zip` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | Criterion 4 (MAIN-world IIFE, no REQ-ID) | unit (wraps a grep assertion) | `npx vitest run tests/build/mainworld-iife.test.ts` | ❌ Wave 0 | ⬜ pending |
-| TBD | TBD | TBD | Criterion 5 (zero network, no REQ-ID) | unit (wraps `scan-network.mjs`) | `npx vitest run tests/build/scan-network.test.ts` | ❌ Wave 0 | ⬜ pending |
+| 01-02-01 | 01-02 | 2 | ENG-01 | build-script | `npm run build && test -f dist/local/manifest.json` | ✅ Wave 2 | ⬜ pending |
+| 01-06-01 | 01-06 | 5 | ENG-01 (manual half) | manual | N/A — `checkpoint:human-verify` in Chrome (Load unpacked, no console errors) | N/A, inherently manual | ⬜ pending |
+| 01-05-01 | 01-05 | 4 | ENG-02 | type-check + lint | `npm run typecheck && npm run lint` | ✅ Wave 4 | ⬜ pending |
+| 01-03-01 | 01-03 | 3 | DIST-02 | unit (wraps `verify-dist.mjs`) | `npx vitest run tests/build/verify-dist.test.ts` | ✅ Wave 3 | ⬜ pending |
+| 01-03-01 | 01-03 | 3 | DIST-03 | unit (wraps `verify-dist.mjs`) | `npx vitest run tests/build/verify-dist.test.ts` | ✅ Wave 3 | ⬜ pending |
+| 01-05-02 | 01-05 | 4 | DIST-07 | build-script | `npm run build && test -d dist/local && test -f release/*.zip` | ✅ Wave 4 | ⬜ pending |
+| 01-04-02 | 01-04 | 3 | Criterion 4 (MAIN-world IIFE, no REQ-ID) | unit (wraps a grep assertion) | `npx vitest run tests/build/mainworld-iife.test.ts` | ✅ Wave 3 | ⬜ pending |
+| 01-04-01 | 01-04 | 3 | Criterion 5 (zero network, no REQ-ID) | unit (wraps `scan-network.mjs`) | `npx vitest run tests/build/scan-network.test.ts` | ✅ Wave 3 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
-*Task ID / Plan / Wave are TBD — this contract is produced before planning; `/gsd:plan-phase` assigns each row to a concrete task when plans are written.*
+*Synced 2026-08-14 after `/gsd:plan-phase 1` produced plans 01-01..01-06 (see gsd-plan-checker's coverage audit). Status column stays ⬜ until `/gsd:execute-phase 1` actually runs these commands.*
 
 ---
 
 ## Wave 0 Requirements
 
-- [ ] `vitest.config.ts` — none exists; needs `environment: 'node'` (this phase's tests exercise build output on disk, not DOM) — lighter than Phase 2's eventual `happy-dom` config
-- [ ] `tests/build/verify-dist.test.ts` — wraps `scripts/verify-dist.mjs`'s assertions in `describe`/`it` blocks so `npm test` surfaces DIST-02/DIST-03 failures the same way later phases surface their own
-- [ ] `tests/build/scan-network.test.ts` — wraps `scripts/scan-network.mjs`
-- [ ] `tests/build/mainworld-iife.test.ts` — asserts the bundled MAIN-world file contains no cross-chunk `import`/`export` token
-- [ ] `tests/build/lint-permissions.test.ts` — wraps `scripts/lint-permissions.mjs`
-- [ ] Framework install: `npm i -D vitest@4.1.10` — not yet present (greenfield repo, no `package.json` yet)
+- [x] `vitest.config.ts` — assigned to Plan 01-02 (tracer scaffold)
+- [x] `tests/build/verify-dist.test.ts` — assigned to Plan 01-03, Task 01-03-01
+- [x] `tests/build/scan-network.test.ts` — assigned to Plan 01-04, Task 01-04-01
+- [x] `tests/build/mainworld-iife.test.ts` — assigned to Plan 01-04, Task 01-04-02
+- [x] `tests/build/lint-permissions.test.ts` — assigned to Plan 01-03, Task 01-03-02
+- [x] Framework install: `npm i -D vitest@4.1.10` — assigned to Plan 01-02, gated behind Plan 01-01's package-legitimacy checkpoint
+
+All Wave 0 gaps are closed by concrete plan tasks — none remain unassigned.
 
 ---
 
@@ -74,11 +76,11 @@ created: 2026-08-14
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-08-14 (gsd-plan-checker, Dimension 8: Nyquist Compliance — PASS)
