@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 01
 current_phase_name: build-skeleton-and-packaging-spine
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-08-13T18:56:08.636Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-08-13T19:02:50.813Z"
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 6
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-08-13)
 ## Current Position
 
 Phase: 01 (build-skeleton-and-packaging-spine) — EXECUTING
-Plan: 2 of 6
+Plan: 3 of 6
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Plan: 2 of 6
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 1min | 1 tasks | 0 files |
+| Phase 01 P02 | 15min | 1 tasks | 14 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,7 @@ Recent decisions affecting current work:
 - [Roadmap]: The MAIN-world IIFE build entry is proven empty in Phase 1, six phases before v2 uses it.
 - [Roadmap]: Enforcement-dialog dismissal defaults OFF and gets its own storage key (Phase 7), after the network layer so dialog appearances can be attributed.
 - [Phase 01]: Approved the phase-1 npm dependency set (5 OK / 6 SUS-too-new / 0 SLOP) — unblocks Plan 01-02's npm install
+- [Phase 01-02]: Vite 8 reserves the mode name 'local' (.env.local conflict) — renamed internal --mode value to 'unpacked', kept build:local script name and dist/local outDir unchanged
 
 ### Pending Todos
 
@@ -82,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-13T18:56:08.621Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-08-13T19:02:50.797Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
