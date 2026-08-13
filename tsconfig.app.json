@@ -3,9 +3,12 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
     "types": ["chrome"],
     "composite": true,
     "outDir": "./dist-types/app"
   },
-  "include": ["src/background/**/*.ts", "src/content/**/*.ts", "src/popup/**/*.ts", "src/manifest.config.ts", "src/dev-key.ts"]
+  "include": ["src/background/**/*.ts", "src/content/**/*.ts", "src/popup/**/*.ts", "src/manifest.config.ts", "src/dev-key.ts", "package.json"]
 }

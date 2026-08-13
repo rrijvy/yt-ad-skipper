@@ -2,7 +2,7 @@ import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from '../package.json';
 import { DEV_PUBLIC_KEY } from './dev-key';
 
-export default defineManifest(async (env) => {
+export default defineManifest((env) => {
   if (env.mode !== 'unpacked' && env.mode !== 'store') {
     throw new Error(`manifest.config.ts: env.mode must be 'unpacked' or 'store', received '${env.mode}'`);
   }

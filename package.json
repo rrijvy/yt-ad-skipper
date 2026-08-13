@@ -8,7 +8,8 @@
     "dev": "vite --mode unpacked",
     "build:local": "vite build --mode unpacked --outDir dist/local",
     "build:store": "vite build --mode store --outDir dist/store --emptyOutDir",
-    "build": "npm run build:local && npm run build:store",
+    "build": "npm run build:local && npm run build:store && npm run verify",
+    "verify": "node scripts/verify-dist.mjs && node scripts/scan-network.mjs && node scripts/lint-permissions.mjs",
     "typecheck": "tsc --build tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run"
