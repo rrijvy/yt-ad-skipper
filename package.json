@@ -1,0 +1,33 @@
+{
+  "name": "yt-ad-skipper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Manifest V3 Chrome extension that skips YouTube video ads on the desktop watch page.",
+  "scripts": {
+    "dev": "vite --mode unpacked",
+    "build:local": "vite build --mode unpacked --outDir dist/local",
+    "build:store": "vite build --mode store --outDir dist/store --emptyOutDir",
+    "build": "npm run build:local && npm run build:store",
+    "typecheck": "tsc --build tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.7.1",
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.2.5",
+    "eslint": "^10.8.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.11.0",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vite": "^8.2.1",
+    "vite-plugin-zip-pack": "^1.2.4",
+    "vitest": "^4.1.10"
+  }
+}

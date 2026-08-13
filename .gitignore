@@ -3,6 +3,8 @@ dist/
 *.zip
 *.crx
 *.pem
+dist-types/
+release/
 
 # Agent tooling scratch
 .agents/
