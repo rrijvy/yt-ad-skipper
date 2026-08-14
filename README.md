@@ -1,6 +1,6 @@
 # YT Ad Skipper
 
-A Manifest V3 Chrome extension that skips YouTube video ads on the desktop watch page.
+<!-- PURPOSE_SENTENCE -->Automatically skips in-stream video ads on YouTube's watch page.<!-- /PURPOSE_SENTENCE -->
 
 > **Status: reference prototype.** This plain-JavaScript version exists to establish the
 > approach and the selector inventory. It is being rewritten in TypeScript with a real build
