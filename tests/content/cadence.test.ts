@@ -106,4 +106,36 @@ describe('startCadence()', () => {
       vi.useRealTimers();
     }
   });
+
+  it('CR-01: retries attaching the primary observer once #movie_player appears after a cold start with no player present', async () => {
+    // Cold-navigation case: no #movie_player in the document at all when
+    // startCadence() is called (document_start races ahead of the page's
+    // own DOM), matching a genuine navigation rather than an SPA transition.
+    document.body.innerHTML = '';
+
+    vi.useFakeTimers();
+    try {
+      const onTick = vi.fn();
+      const onNavigate = vi.fn();
+      startCadence({ onTick, onNavigate });
+      const before = onTick.mock.calls.length;
+
+      // Player appears shortly after, as it does once the page's own DOM
+      // finishes constructing.
+      const lateplayer = document.createElement('div');
+      lateplayer.id = 'movie_player';
+      document.body.appendChild(lateplayer);
+
+      // Flush the bootstrap MutationObserver's microtask queue, then mutate
+      // the now-attached player's class to prove the primary (not just the
+      // safety-net) signal is live.
+      await vi.advanceTimersByTimeAsync(0);
+      lateplayer.className = 'mutated-once';
+      await vi.advanceTimersByTimeAsync(16);
+
+      expect(onTick.mock.calls.length).toBeGreaterThan(before);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
