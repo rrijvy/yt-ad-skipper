@@ -87,12 +87,12 @@ Notes:
   3. Every YouTube selector string in the repository resolves through the registry module; a selector literal written anywhere else fails lint.
   4. When a selector stops matching, the runtime reports which named selector degraded and which fallback index (if any) matched instead — by name, not as a generic failure.
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 
 - [x] 02-01-PLAN.md — Pure decide() state machine: compiler-enforced purity boundary (tsconfig.core.json) + full ENG-04 branch coverage, incl. the 3600s safety guard
-- [ ] 02-02-PLAN.md — Selector registry + resolve() with attributed degradation, health.ts, and both ESLint boundaries (core purity + selector centralization)
+- [x] 02-02-PLAN.md — Selector registry + resolve() with attributed degradation, health.ts, and both ESLint boundaries (core purity + selector centralization)
 - [ ] 02-03-PLAN.md — Wire npm run ci as the concrete build-gate owner and prove it against a real, reverted violation
 
 Notes:
@@ -296,7 +296,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Build Skeleton and Packaging Spine | 6/6 | In Progress|  |
-| 2. Pure Decision Core and Selector Registry | 1/3 | In Progress|  |
+| 2. Pure Decision Core and Selector Registry | 2/3 | In Progress|  |
 | 3. Skip Core | 0/TBD | Not started | - |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
 | 5. First Store Publish and GitHub Release | 0/TBD | Not started | - |

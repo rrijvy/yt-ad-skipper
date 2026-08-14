@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 02
 current_phase_name: pure-decision-core-and-selector-registry
 status: unknown
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-08-14T02:06:50.456Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-08-14T02:09:08.117Z"
 progress:
   total_phases: 2
   completed_phases: 1
   total_plans: 9
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 02 (pure-decision-core-and-selector-registry) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Plan: 2 of 3
 | Phase 01 P05 | 25min | 2 tasks | 9 files |
 | Phase 01 P06 | 20min | 2 tasks | 0 files |
 | Phase 02 P01 | 6min | 2 tasks | 5 files |
+| Phase 02 P02 | 8min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,8 @@ Recent decisions affecting current work:
 - [Phase 02 planning]: The selector-literal ESLint regex (in eslint.config.mjs, restricting raw selector strings to src/content/selectors/registry.ts) is a living pattern, not a one-time artifact -- Phase 3+ will add new selector families that must match or extend it. Whoever touches selectors in a later phase should check this rule still covers the new call sites, not just add code that happens to pass it.
 - [Phase ?]: [Phase 02-01]: Purity boundary enforced via tsconfig.core.json (lib=[ES2022], types=[]) as a compile-time gate rather than lint convention -- src/core/** cannot reference document/window/chrome
 - [Phase ?]: [Phase 02-01]: MAX_PLAUSIBLE_AD_SECONDS=120 and SEEK_EPSILON=0.25 constants guard decide()'s seek action against the 3600s adversarial-duration case
+- [Phase ?]: [Phase 02-02]: resolve() test fakes match by querySelector call order, not literal selector strings, to stay clean under the new selector-centralization ESLint rule
+- [Phase ?]: [Phase 02-02]: adShowingClass registry candidates keep the leading dot ('.ad-showing', '.ad-interrupting') as CSS class selectors, distinct from content.js's bare classList.contains check values
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T02:06:50.439Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-08-14T02:09:08.099Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
