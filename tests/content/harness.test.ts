@@ -110,4 +110,30 @@ describe('content harness: fixtured DOM end-to-end scenarios (ENG-07)', () => {
     expect(video.muted).toBe(false);
     expect(video.playbackRate).toBe(1);
   });
+
+  it('mid-roll: no seek attempted while duration is unknown (NaN); a seek follows on the very next handleTick() once duration resolves', async () => {
+    const { video } = buildPlayerFixture({
+      adShowing: true,
+      muted: false,
+      duration: NaN,
+      currentTime: 0,
+    });
+
+    const mod = await import('../../src/content/index');
+
+    mod.handleTick();
+
+    // decide()'s own Number.isFinite guard rejects a seek target it cannot
+    // trust -- no seek attempted this tick.
+    expect(video.currentTime).toBe(0);
+    // The mute action fires independently of the duration guard.
+    expect(video.muted).toBe(true);
+
+    // Ad metadata resolves: duration becomes known before the next tick.
+    Object.defineProperty(video, 'duration', { value: 20, configurable: true });
+
+    mod.handleTick();
+
+    expect(video.currentTime).toBeCloseTo(20 - EXEC_SEEK_MARGIN, 5);
+  });
 });
