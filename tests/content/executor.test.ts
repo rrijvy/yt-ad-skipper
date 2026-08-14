@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import type { Action } from '../../src/core/types';
-import { applyActions } from '../../src/content/executor';
+import { applyAction, applyActions } from '../../src/content/executor';
 
 /**
  * happy-dom's HTMLMediaElement defines muted/currentTime/playbackRate as
@@ -64,5 +64,56 @@ describe('applyActions() -- mute-before-seek ordering and seek margin', () => {
     expect(writeOrder).toEqual(['muted', 'currentTime']);
     expect(values.currentTime).toBeLessThan(15);
     expect(values.currentTime).toBeGreaterThanOrEqual(15 - 0.15);
+  });
+});
+
+describe('applyAction() -- restore, set-playback-rate, and edge cases', () => {
+  it('restore-mute unconditional: sets video.muted to action.to with no guard on the current value', () => {
+    const { video, values } = createInstrumentedVideo();
+    values.muted = true; // simulate: video is currently muted (from the ad)
+
+    applyAction(video, { type: 'restore-mute', to: false });
+
+    expect(values.muted).toBe(false);
+  });
+
+  it('restore-playback-rate precision: writes action.to exactly, e.g. 1.75 stays exactly 1.75', () => {
+    const { video, values } = createInstrumentedVideo();
+
+    applyAction(video, { type: 'restore-playback-rate', to: 1.75 });
+
+    expect(values.playbackRate).toBe(1.75);
+  });
+
+  it('restore-playback-rate boundary: 0.25 and 2 both land at exactly that value', () => {
+    const low = createInstrumentedVideo();
+    applyAction(low.video, { type: 'restore-playback-rate', to: 0.25 });
+    expect(low.values.playbackRate).toBe(0.25);
+
+    const high = createInstrumentedVideo();
+    applyAction(high.video, { type: 'restore-playback-rate', to: 2 });
+    expect(high.values.playbackRate).toBe(2);
+  });
+
+  it('empty actions: applyActions(video, []) performs zero writes', () => {
+    const { video, writeOrder } = createInstrumentedVideo();
+
+    applyActions(video, []);
+
+    expect(writeOrder).toEqual([]);
+  });
+
+  it('set-playback-rate: sets video.playbackRate to action.rate', () => {
+    const { video, values } = createInstrumentedVideo();
+
+    applyAction(video, { type: 'set-playback-rate', rate: 16 });
+
+    expect(values.playbackRate).toBe(16);
+  });
+
+  it('null video: applyAction(null, action) does not throw', () => {
+    expect(() => {
+      applyAction(null, { type: 'mute' });
+    }).not.toThrow();
   });
 });
