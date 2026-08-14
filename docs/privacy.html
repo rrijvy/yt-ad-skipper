@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — YT Ad Skipper</title>
+</head>
+<body>
+  <h1>Privacy Policy — YT Ad Skipper</h1>
+
+  <p>Automatically skips in-stream video ads on YouTube's watch page.</p>
+
+  <p>
+    YT Ad Skipper collects, stores, and transmits no user data of any kind. Every build of
+    this extension is checked by an automated scan (<code>scripts/scan-network.mjs</code> in
+    the source repository) that fails the build if the shipped code contains a
+    <code>fetch</code>, <code>XMLHttpRequest</code>, <code>sendBeacon</code>, or
+    <code>WebSocket</code> call. There is no server this extension talks to, and no analytics
+    or telemetry of any kind.
+  </p>
+
+  <p>
+    The only values this extension stores are two settings kept locally on your own device,
+    in <code>chrome.storage.local</code>: <code>enabled</code> and <code>skipVideoAds</code>.
+    These control whether the extension is active and whether it skips ads. They never leave
+    your device and are never transmitted anywhere.
+  </p>
+
+  <p>
+    Source code: <a href="https://github.com/rrijvy/yt-ad-skipper">https://github.com/rrijvy/yt-ad-skipper</a>
+  </p>
+
+  <p>
+    Questions or concerns:
+    <a href="https://github.com/rrijvy/yt-ad-skipper/issues">https://github.com/rrijvy/yt-ad-skipper/issues</a>
+  </p>
+
+  <p>Last updated: 2026-08-14</p>
+</body>
+</html>
