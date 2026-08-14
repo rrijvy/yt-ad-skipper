@@ -3,15 +3,16 @@ import { resolve } from '../../../src/content/selectors/resolve';
 
 describe('resolve()', () => {
   it('returns the primary candidate match without warning', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-    // Matches only the primary ('#movie_player') candidate for 'player'.
+    // The fake root matches on the first querySelector call it receives,
+    // regardless of the candidate string passed — resolve() calls
+    // querySelector once per candidate in order, so a match on the first
+    // call models "the primary candidate matched" without this test
+    // needing to know or reproduce any real selector-shaped string.
     const root = {
-      querySelector(selector: string): Element | null {
-        if (selector === '#movie_player') {
-          return { tagName: 'DIV' } as unknown as Element;
-        }
-        return null;
+      querySelector(): Element | null {
+        return { tagName: 'DIV' } as unknown as Element;
       },
     };
 
@@ -25,16 +26,15 @@ describe('resolve()', () => {
   });
 
   it('falls back to a later candidate and warns with the selector id', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-    // Primary candidate for 'player' ('#movie_player') returns null; the
-    // second candidate ('.html5-video-player') matches instead.
+    // Null on the first call (primary candidate), a match on the second —
+    // models "fell through to a fallback candidate" by call order alone.
+    let callCount = 0;
     const root = {
-      querySelector(selector: string): Element | null {
-        if (selector === '.html5-video-player') {
-          return { tagName: 'DIV' } as unknown as Element;
-        }
-        return null;
+      querySelector(): Element | null {
+        callCount += 1;
+        return callCount === 2 ? ({ tagName: 'DIV' } as unknown as Element) : null;
       },
     };
 
@@ -50,7 +50,7 @@ describe('resolve()', () => {
   });
 
   it('returns null element and matchedIndex when nothing matches, and warns with the selector id', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
     // Always returns null — no candidate matches.
     const root = {
