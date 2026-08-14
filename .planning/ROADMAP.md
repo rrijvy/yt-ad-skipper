@@ -29,8 +29,8 @@ Milestone: **v1**. The ZERO-* and VIS-* requirements are v2 and appear in no pha
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Build Skeleton and Packaging Spine** - TypeScript builds to a loadable extension in both store and local flavours, with the permission and packaging invariants locked
-- [ ] **Phase 2: Pure Decision Core and Selector Registry** - Ad-decision logic and every YouTube selector exist as DOM-free, testable modules before any code touches the page
+- [x] **Phase 1: Build Skeleton and Packaging Spine** - TypeScript builds to a loadable extension in both store and local flavours, with the permission and packaging invariants locked
+- [x] **Phase 2: Pure Decision Core and Selector Registry** - Ad-decision logic and every YouTube selector exist as DOM-free, testable modules before any code touches the page
 - [ ] **Phase 3: Skip Core** - Ads stop interrupting playback on the watch page, without breaking anything the user was doing
 - [ ] **Phase 4: Settings, Popup, and Service Worker** - The user can turn the extension off and on and see YouTube change immediately
 - [ ] **Phase 5: First Store Publish and GitHub Release** - The extension is live and installable, so every later change ships as a small, low-risk update
@@ -295,8 +295,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Build Skeleton and Packaging Spine | 6/6 | In Progress|  |
-| 2. Pure Decision Core and Selector Registry | 3/3 | In Progress|  |
+| 1. Build Skeleton and Packaging Spine | 6/6 | Complete | 2026-08-14 |
+| 2. Pure Decision Core and Selector Registry | 3/3 | Complete | 2026-08-14 |
 | 3. Skip Core | 0/TBD | Not started | - |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
 | 5. First Store Publish and GitHub Release | 0/TBD | Not started | - |

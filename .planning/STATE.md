@@ -19,7 +19,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-08-14)
 
 **Core value:** A YouTube video plays start to finish without an ad interrupting it — reliably, on the watch page, every time.
-**Current focus:** Phase 02 — pure-decision-core-and-selector-registry
+**Current focus:** Phase 3 — skip-core
 
 ## Current Position
 
@@ -101,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T02:17:58.009Z
-Stopped at: Completed 02-03-PLAN.md
+Last session: 2026-08-14
+Stopped at: Phase 2 complete, ready to plan Phase 3
 Resume file: None
