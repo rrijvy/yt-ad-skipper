@@ -1,0 +1,65 @@
+import type { Action } from '../core/types';
+
+/**
+ * Execution-layer margin applied when writing video.currentTime for a
+ * 'seek' Action -- distinct from decide.ts's own SEEK_EPSILON (0.25s),
+ * which gates whether decide() re-issues a seek at all. Landing at
+ * `duration - EXEC_SEEK_MARGIN` puts currentTime past
+ * `duration - SEEK_EPSILON`, so the next tick's snapshot does not trigger a
+ * redundant re-seek -- the two constants compose by this arithmetic
+ * relationship, not by accident, and EXEC_SEEK_MARGIN must stay
+ * meaningfully smaller than SEEK_EPSILON or that composition breaks.
+ *
+ * This margin applies only to the ad's own duration at the moment of
+ * skipping -- it must never grow large enough to silently trim real video
+ * content.
+ */
+export const EXEC_SEEK_MARGIN = 0.1;
+
+/**
+ * applyAction(video, action) -- the only place decide()'s Action output
+ * becomes a real video.muted / video.currentTime / video.playbackRate
+ * write. Applies the action faithfully and unconditionally: decide() has
+ * already resolved the when/what, this function's only job is exact
+ * application, in the order it is called.
+ *
+ * A null video (detached mid-tick) is a silent no-op, not an error.
+ */
+export function applyAction(video: HTMLVideoElement | null, action: Action): void {
+  if (video === null) return;
+
+  switch (action.type) {
+    case 'mute': {
+      video.muted = true;
+      break;
+    }
+    case 'seek': {
+      try {
+        video.currentTime = Math.max(0, action.to - EXEC_SEEK_MARGIN);
+      } catch {
+        // Some ad players reject currentTime writes, or the element
+        // detaches mid-operation -- content.js's own established
+        // precedent for fallible player-DOM writes.
+      }
+      break;
+    }
+    case 'restore-mute':
+    case 'restore-playback-rate':
+    case 'set-playback-rate': {
+      // Filled in by Task 2.
+      break;
+    }
+  }
+}
+
+/**
+ * applyActions(video, actions) -- applies every action in the array's own
+ * order. No batching, no dedup, no reordering: a for...of loop is the
+ * entire ordering mechanism, which is exactly what SKIP-05's
+ * mute-before-seek guarantee and SAFE-02's ordering guarantee require.
+ */
+export function applyActions(video: HTMLVideoElement | null, actions: Action[]): void {
+  for (const action of actions) {
+    applyAction(video, action);
+  }
+}
