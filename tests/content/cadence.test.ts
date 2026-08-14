@@ -26,12 +26,13 @@ describe('startCadence()', () => {
       expect(onTick).toHaveBeenCalledTimes(1);
 
       // Two synchronous class mutations before any microtask/frame flush.
-      player.className = 'ad-showing';
-      player.className = 'ad-showing extra';
+      // The observer only cares that the class attribute changed, not what
+      // value it holds, so arbitrary non-selector-shaped values are used
+      // here rather than a real registry selector string (ENG-05).
+      player.className = 'mutated-once';
+      player.className = 'mutated-twice';
 
-      vi.advanceTimersByTime(16);
-      await Promise.resolve();
-      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(16);
 
       expect(onTick).toHaveBeenCalledTimes(2);
     } finally {
