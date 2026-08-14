@@ -39,4 +39,71 @@ describe('startCadence()', () => {
       vi.useRealTimers();
     }
   });
+
+  it('triggers a coalesced tick on a durationchange video event', async () => {
+    vi.useFakeTimers();
+    try {
+      const video = document.createElement('video');
+      video.className = 'html5-main-video';
+      player.appendChild(video);
+
+      const onTick = vi.fn();
+      const onNavigate = vi.fn();
+      startCadence({ onTick, onNavigate });
+      const before = onTick.mock.calls.length;
+
+      video.dispatchEvent(new Event('durationchange'));
+      await vi.advanceTimersByTimeAsync(16);
+
+      expect(onTick.mock.calls.length).toBe(before + 1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('calls onNavigate, not onTick, on yt-navigate-finish', () => {
+    const onTick = vi.fn();
+    const onNavigate = vi.fn();
+    startCadence({ onTick, onNavigate });
+    const before = onTick.mock.calls.length;
+
+    document.dispatchEvent(new CustomEvent('yt-navigate-finish'));
+
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(onTick.mock.calls.length).toBe(before);
+  });
+
+  it('abort clears interval so no further onTick calls occur after 2000ms', () => {
+    vi.useFakeTimers();
+    try {
+      const onTick = vi.fn();
+      const onNavigate = vi.fn();
+      const controller = startCadence({ onTick, onNavigate });
+      const before = onTick.mock.calls.length;
+
+      controller.abort();
+      vi.advanceTimersByTime(2000);
+
+      expect(onTick.mock.calls.length).toBe(before);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('primary path: a mutation-triggered tick fires within one frame, well under the 1000ms safety-net interval', async () => {
+    vi.useFakeTimers();
+    try {
+      const onTick = vi.fn();
+      const onNavigate = vi.fn();
+      startCadence({ onTick, onNavigate });
+      const before = onTick.mock.calls.length;
+
+      player.className = 'mutated-once';
+      await vi.advanceTimersByTimeAsync(16);
+
+      expect(onTick.mock.calls.length).toBe(before + 1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
