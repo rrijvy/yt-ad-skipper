@@ -40,10 +40,24 @@ export function buildSnapshot(
   const playbackRate = video ? video.playbackRate : 1;
   const muted = video ? video.muted : false;
 
-  const adShowing = resolve('adShowingClass', player, { silent: true }).element !== null;
-  // Placeholder for this task's one test (no live-indicator class in the
-  // fixture). Task 2 replaces this with the full defense-in-depth OR.
-  const isLive = !Number.isFinite(duration);
+  // Queried from `document`, not `player`: `.ad-showing`/`.ad-interrupting`/
+  // `.ytp-live` land on the player element ITSELF (verified against
+  // content.js and FEATURES.md -- "#movie_player gains the ad-showing
+  // class"), and Element.querySelector() never matches its own calling
+  // element, only descendants. `player` is unused by these two calls as a
+  // result -- querying from `document` (the same root `resolve('player',
+  // document)` itself uses) is what actually finds the class the player
+  // element carries. Rule-1 deviation from this task's literal action text,
+  // which specified `player` as the root for both calls.
+  const adShowing = resolve('adShowingClass', document, { silent: true }).element !== null;
+  // Defense-in-depth: either signal alone is sufficient. The liveIndicator
+  // class covers the common case; the Number.isFinite(duration) check is
+  // the same guard decide() already applies independently (Phase 2,
+  // unchanged) -- this is not the sole mechanism protecting a live stream
+  // from being seeked.
+  const isLive =
+    resolve('liveIndicator', document, { silent: true }).element !== null ||
+    !Number.isFinite(duration);
 
   return {
     adShowing,
