@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 02
 current_phase_name: pure-decision-core-and-selector-registry
 status: unknown
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-08-14T02:09:08.117Z"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-08-14T02:17:58.026Z"
 progress:
   total_phases: 2
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -60,6 +60,7 @@ Plan: 3 of 3
 | Phase 01 P06 | 20min | 2 tasks | 0 files |
 | Phase 02 P01 | 6min | 2 tasks | 5 files |
 | Phase 02 P02 | 8min | 2 tasks | 6 files |
+| Phase 02 P03 | 6min | 1 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 02-01]: MAX_PLAUSIBLE_AD_SECONDS=120 and SEEK_EPSILON=0.25 constants guard decide()'s seek action against the 3600s adversarial-duration case
 - [Phase ?]: [Phase 02-02]: resolve() test fakes match by querySelector call order, not literal selector strings, to stay clean under the new selector-centralization ESLint rule
 - [Phase ?]: [Phase 02-02]: adShowingClass registry candidates keep the leading dot ('.ad-showing', '.ad-interrupting') as CSS class selectors, distinct from content.js's bare classList.contains check values
+- [Phase ?]: [Phase 02-03]: npm run ci (lint && typecheck && test && build) is the concrete, provably-gating owner of ENG-03's import-boundary success criterion, not npm run build alone
+- [Phase ?]: [Phase 02-03]: Fixed a pre-existing eslint projectService default-project file-count overflow via a real tsconfig.tests.json composite project (referenced from root tsconfig.json), not by raising typescript-eslint's maximumDefaultProjectFileMatchCount escape hatch
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T02:09:08.099Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-08-14T02:17:58.009Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
