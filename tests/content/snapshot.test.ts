@@ -45,4 +45,51 @@ describe('snapshot', () => {
     expect(snapshot.adShowing).toBe(false);
     expect(warnSpy).toHaveBeenCalledTimes(0);
   });
+
+  it('sets isLive true when the liveIndicator class matches, even with a finite duration', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    const { player, video } = makePlayerWithVideo();
+    player.classList.add('ytp-live');
+    Object.defineProperty(video, 'duration', { value: 42, configurable: true });
+
+    const snapshot = buildSnapshot(player, video);
+
+    expect(snapshot.isLive).toBe(true);
+  });
+
+  it('sets isLive true when duration is Infinity, even with no liveIndicator class present', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    const { player, video } = makePlayerWithVideo();
+    Object.defineProperty(video, 'duration', { value: Infinity, configurable: true });
+
+    const snapshot = buildSnapshot(player, video);
+
+    expect(snapshot.isLive).toBe(true);
+  });
+
+  it('returns null when the video is not found by either the scoped or document-level query', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    const player = document.createElement('div');
+    player.id = 'movie_player';
+    document.body.appendChild(player);
+
+    const resolved = resolveVideoElement(player);
+
+    expect(resolved).toBeNull();
+  });
+
+  it('preserves the document-level drift-signal warning on a genuine double-miss', () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    const player = document.createElement('div');
+    player.id = 'movie_player';
+    document.body.appendChild(player);
+
+    resolveVideoElement(player);
+
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+  });
 });
