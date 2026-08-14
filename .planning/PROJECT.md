@@ -35,6 +35,24 @@ If everything else fails (store listing, diagnostics, polish), that one thing mu
       `lint-permissions.mjs`, not just by manifest authoring intent. The store build carries
       no `key` field; the local build does, for a stable unpacked extension ID.
       *Validated in Phase 1: Build Skeleton and Packaging Spine*
+- [x] Ad-decision logic is a pure function with no DOM and no `chrome.*` imports —
+      `decide(state, signal) -> [state, Action[]]` compiles under a dedicated
+      `tsconfig.core.json` (`lib: [ES2022]`, `types: []`), with a `no-restricted-globals`
+      ESLint layer as a second, independent boundary.
+      *Validated in Phase 2: Pure Decision Core and Selector Registry*
+- [x] That decision logic is unit tested — all 9 ENG-04-listed branches pass deterministically
+      in milliseconds, including the safety-critical guard that a 3600-second "ad" duration
+      never produces a seek action.
+      *Validated in Phase 2: Pure Decision Core and Selector Registry*
+- [x] DOM selectors live in one registry, not scattered across call sites — every YouTube
+      selector string lives in `src/content/selectors/registry.ts`; `resolve()` is the only
+      function permitted to call `querySelector*`, enforced by a `no-restricted-syntax` /
+      `no-restricted-properties` ESLint boundary proven against a real violation.
+      *Validated in Phase 2: Pure Decision Core and Selector Registry*
+- [x] A selector that stops matching is detectable at runtime, identifying which one broke —
+      `resolve()` warns by selector id on fallback/miss; `health.ts` attributes pure
+      ok/fallback/missing state transitions by name.
+      *Validated in Phase 2: Pure Decision Core and Selector Registry*
 
 ### Active
 
@@ -65,9 +83,6 @@ If everything else fails (store listing, diagnostics, polish), that one thing mu
 
 **Engineering**
 
-- [ ] Ad-decision logic is a pure function with no DOM and no `chrome.*` imports
-- [ ] That decision logic is unit tested
-- [ ] DOM selectors live in one registry, not scattered across call sites
 - [ ] A fixtured local DOM harness exercises the content script against a real `<video>`
 - [ ] One Playwright smoke test loads the extension against real YouTube, excluded from the
       merge gate by configuration
@@ -194,4 +209,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-14 after Phase 1 (Build Skeleton and Packaging Spine) completion*
+*Last updated: 2026-08-14 after Phase 2 (Pure Decision Core and Selector Registry) completion*
