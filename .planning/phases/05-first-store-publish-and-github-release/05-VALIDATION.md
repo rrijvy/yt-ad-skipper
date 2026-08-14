@@ -37,16 +37,16 @@ created: 2026-08-14
 
 ## Per-Task Verification Map
 
-Task IDs are TBD — filled in by the planner (`/gsd:plan-phase 5`, this run) and finalized by `/gsd:validate-phase 5` after execution. The rows below seed the map from `05-RESEARCH.md`'s "Phase Requirements → Test Map" (Validation Architecture section), keyed by requirement until plan/task numbers exist.
+Task IDs finalized by `/gsd:plan-phase 5` (this run); statuses finalized by `/gsd:validate-phase 5` after execution. `workflow.human_verify_mode` defaults to `end-of-phase` in this project's config, so the two manual rows below are `<verify><human-check>` sub-blocks on an `auto` task, not standalone `checkpoint:human-verify` tasks — harvested into this phase's end-of-phase UAT batch.
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| TBD | TBD | TBD | DIST-04 | unit (extends existing pattern) | `npx vitest run tests/build/verify-dist.test.ts` | ✅ file exists — ❌ new `description` assertion needed, Wave 0 gap | ⬜ pending |
-| TBD | TBD | TBD | DIST-04 | unit (new) | Same file, new assertion comparing `README.md`'s purpose line to `manifest.description` | ❌ Wave 0 gap — no extraction helper exists yet | ⬜ pending |
-| TBD | TBD | TBD | DIST-05 | unit (already exists, Phase 1) | `npx vitest run tests/build/scan-network.test.ts` | ✅ exists — this phase only references it in privacy-policy prose | ⬜ pending |
-| TBD | TBD | TBD | DIST-05 | manual / `checkpoint:human-verify` | Fetch the live GitHub Pages URL after propagation, confirm 200 | ❌ not automatable — external deploy target | ⬜ pending |
-| TBD | TBD | TBD | DIST-01 | unit (already exists, Phase 1) | `npm run verify` (verify-dist + scan-network + lint-permissions) | ✅ exists | ⬜ pending |
-| TBD | TBD | TBD | DIST-06 | manual / `checkpoint:human-verify` | Second person follows README to a working Load-unpacked install on a clean profile | ❌ not automatable by design — this is the phase's own success criterion | ⬜ pending |
+| 05-01 Task 1 | 05-01 | 1 | DIST-04 | unit (extends existing pattern, TDD tracer) | `npx vitest run tests/build/verify-dist.test.ts` | ✅ extended with `EXPECTED_DESCRIPTION` assertion | ⬜ pending |
+| 05-04 Task 1 | 05-04 | 2 | DIST-04 | unit (new, TDD) | `npx vitest run tests/build/purpose-consistency.test.ts` — compares `README.md`'s `PURPOSE_SENTENCE` marker to `manifest.description` | ✅ new file created by this task | ⬜ pending |
+| 05-03 Task 2 | 05-03 | 2 | DIST-05 | unit (already exists, Phase 1) + prose reference | `npx vitest run tests/build/scan-network.test.ts` (unchanged; `docs/privacy.html` references it by name) | ✅ exists — this phase only references it in privacy-policy prose | ⬜ pending |
+| 05-03 Task 2 (human-check) | 05-03 | 2 | DIST-05 | manual / `<verify><human-check>` | Fetch the live GitHub Pages URL after propagation, confirm 200 | ❌ not automatable — external deploy target | ⬜ pending |
+| 05-01 Task 1+2 | 05-01 | 1 | DIST-01 | unit (already exists, Phase 1; extended this phase with icon-existence check) | `npm run verify` (verify-dist + scan-network + lint-permissions) | ✅ exists, extended | ⬜ pending |
+| 05-05 Task 1 (human-check) | 05-05 | 3 | DIST-06 | manual / `<verify><human-check>` | Second person follows README to a working Load-unpacked install on a clean profile; author directly observes real Chrome Load-unpacked behavior | ❌ not automatable by design — this is the phase's own success criterion | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -54,19 +54,24 @@ Task IDs are TBD — filled in by the planner (`/gsd:plan-phase 5`, this run) an
 
 ## Wave 0 Requirements
 
-- [ ] `tests/build/verify-dist.test.ts` — extend with the new `description` field assertion (DIST-04)
-- [ ] A small extraction check (script or test) comparing `README.md`'s purpose line against `manifest.description` (DIST-04) — no such helper exists yet
-- [ ] No fixture/mock for "privacy policy page is live" or "GitHub release exists" — these are external-state checks and stay UAT/checkpoint items, not unit tests
+- [x] `tests/build/verify-dist.test.ts` — extended with the new `description` field assertion (DIST-04) — assigned to 05-01 Task 1 (Wave 1)
+- [x] A small extraction check comparing `README.md`'s purpose line against `manifest.description` (DIST-04) — assigned to 05-04 Task 1 (`tests/build/purpose-consistency.test.ts`, Wave 2)
+- [x] No fixture/mock for "privacy policy page is live" or "GitHub release exists" — confirmed as external-state checks; captured as `<verify><human-check>` items on 05-03 Task 2 (Wave 2) and 05-05 Task 1 (Wave 3), harvested into the end-of-phase UAT batch rather than a standalone `checkpoint:human-verify` (`workflow.human_verify_mode` defaults to `end-of-phase` in this project's config)
+
+Wave 0 gaps are now covered by planned tasks (not yet executed) — this checklist reflects plan-time assignment, not execution status. Execution flips the per-task Status column in the table above.
 
 ---
 
 ## Manual-Only Verifications
 
-| Behavior | Requirement | Why Manual | Test Instructions |
-|----------|-------------|------------|-------------------|
-| Privacy policy page is live at a working public URL | DIST-05 | GitHub Pages is an external deploy target; reachability can't be asserted from inside this repo's test suite | After publishing, fetch the live URL (browser or `curl -I`) and confirm HTTP 200 and that the rendered page states the no-data-collection claim |
-| A second person completes install via the GitHub release zip + README instructions on a clean profile | DIST-06 | Explicitly a human-in-the-loop success criterion — "a second person can follow to a working install" | Have someone other than the author download the release zip, follow only the README steps, and confirm the extension loads and runs on a YouTube watch page |
-| Chrome's actual Load-unpacked UI behavior (persistent nag, any auto-disable timing) | RESEARCH.md Common Pitfall #5 / Assumption A1 | No official Chrome doc confirms current Developer-Mode Load-unpacked behavior; community sources conflict and one was already flagged unreliable by this project's own prior research | Load the real release zip via Load unpacked on the author's own current Chrome install and observe firsthand before finalizing README wording — do not assert unverified behavior in the docs |
+| Behavior | Requirement | Why Manual | Test Instructions | Plan / Task |
+|----------|-------------|------------|-------------------|-------------|
+| Privacy policy page is live at a working public URL | DIST-05 | GitHub Pages is an external deploy target; reachability can't be asserted from inside this repo's test suite | After publishing, fetch the live URL (browser or `node -e "fetch(...)"`, since `curl` is unreliable on Windows Git Bash) and confirm HTTP 200 and that the rendered page states the no-data-collection claim | 05-03 Task 2 (`<verify><human-check>`) |
+| A second person completes install via the GitHub release zip + README instructions on a clean profile | DIST-06 | Explicitly a human-in-the-loop success criterion — "a second person can follow to a working install" | Have someone other than the author download the release zip, follow only the README steps, and confirm the extension loads and runs on a YouTube watch page | 05-05 Task 1 (`<verify><human-check>`) |
+| Chrome's actual Load-unpacked UI behavior (persistent nag, any auto-disable timing) | RESEARCH.md Common Pitfall #5 / Assumption A1 | No official Chrome doc confirms current Developer-Mode Load-unpacked behavior; community sources conflict and one was already flagged unreliable by this project's own prior research | Load the real release zip via Load unpacked on the author's own current Chrome install and observe firsthand; amend README.md only with what was directly observed | 05-05 Task 1 (`<verify><human-check>`) |
+| New extension icon does not read as YouTube-affiliated | (supports DIST-01) | Trademark/impersonation-adjacent visual judgment — no automated check can confirm brand non-affiliation | Open icons/icon128.png, icon48.png, icon16.png directly and compare against the pre-redesign icon | 05-02 Task 1 (`<verify><human-check>`) |
+
+All four rows above are `<verify><human-check>` sub-blocks on `auto` tasks (not standalone `checkpoint:human-verify` tasks), harvested by the verifier at end-of-phase into the `human_needed` → `05-UAT.md` batch, per `workflow.human_verify_mode = end-of-phase`.
 
 ---
 

@@ -212,7 +212,26 @@ Notes:
   3. A privacy disclosure at a working public URL states that no user data is collected or transmitted, and the shipped bundle contains nothing capable of contradicting it.
   4. A GitHub release provides an installable zip plus Load-unpacked instructions that a second person can follow to a working install on a clean profile.
 
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 05-01-PLAN.md — Manifest description + icons wired into the build, gated by an extended verify-dist.mjs (tracer, TDD)
+- [ ] 05-02-PLAN.md — Redesigned extension icon (indigo, no red/play-button motif), generated programmatically
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 05-03-PLAN.md — Public GitHub repo + pushed codebase + privacy.html live via GitHub Pages
+- [ ] 05-04-PLAN.md — README purpose-sentence consistency gate + accurate Install section
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 05-05-PLAN.md — GitHub release (build's own zip) + promo tile + store screenshot
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 05-06-PLAN.md — Permission justifications + Chrome Web Store Developer Dashboard submission
 
 Notes:
 
@@ -319,7 +338,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Pure Decision Core and Selector Registry | 3/3 | Complete | 2026-08-14 |
 | 3. Skip Core | 7/7 | In Progress|  |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
-| 5. First Store Publish and GitHub Release | 0/TBD | Not started | - |
+| 5. First Store Publish and GitHub Release | 0/6 | Planned | - |
 | 6. Network and Cosmetic Layers | 0/TBD | Not started | - |
 | 7. Enforcement Dialog, Detection Experiment, and v1 Close-out | 0/TBD | Not started | - |
 
