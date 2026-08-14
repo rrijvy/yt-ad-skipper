@@ -2,21 +2,33 @@
 
 <!-- PURPOSE_SENTENCE -->Automatically skips in-stream video ads on YouTube's watch page.<!-- /PURPOSE_SENTENCE -->
 
-> **Status: reference prototype.** This plain-JavaScript version exists to establish the
-> approach and the selector inventory. It is being rewritten in TypeScript with a real build
-> pipeline — see `.planning/` for the roadmap. Read this for the technique, not the code
-> structure.
+> **Status: TypeScript build in active development.** The extension you should install is
+> the TypeScript build under `src/`, built with a real build pipeline (Phases 1-3 shipped
+> the build pipeline and the core ad-skipping behavior — see `.planning/` for the roadmap).
+> The plain-JavaScript files at the repo root (`manifest.json`, `content.js`,
+> `background.js`, `hide-ads.css`, `popup.html`/`.css`/`.js`, `rules.json`) are retained only
+> as the original reference implementation and are removed in a later phase. Do not load the
+> repo root as an unpacked extension — it is not the code this project ships.
 
 ## Install
 
-1. Open `chrome://extensions`
-2. Turn on **Developer mode** (top right)
-3. Click **Load unpacked** and pick this folder
-4. Open YouTube and reload the tab
+### From the Chrome Web Store
 
-Loading unpacked is the only way to run an off-store extension on Windows. Chrome has
-refused external `.crx` installs on Windows since Chrome 33 and on macOS since Chrome 44,
-so a "download the CRX from GitHub" flow does not work.
+Once the listing is live (Chrome Web Store submission is tracked in this project's Phase 5
+plans), the store link will be added here.
+
+### From a GitHub release (no Chrome Web Store account needed)
+
+1. Download the zip from the latest release on this repository's [Releases](../../releases)
+   page
+2. Unzip it
+3. Open `chrome://extensions`
+4. Turn on **Developer mode** (top right)
+5. Click **Load unpacked** and select the unzipped folder (not this repo's root)
+
+This is the only way to install an off-store build on Windows or macOS — Chrome has refused
+external `.crx` installs on Windows since Chrome 33 and on macOS since Chrome 44. This
+install path does not auto-update.
 
 ## How it works
 
