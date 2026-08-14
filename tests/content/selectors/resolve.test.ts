@@ -69,4 +69,23 @@ describe('resolve()', () => {
 
     warnSpy.mockRestore();
   });
+
+  it('suppresses console.warn when called with the silent option and nothing matches', () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    // Always returns null — no candidate matches.
+    const root = {
+      querySelector(): Element | null {
+        return null;
+      },
+    };
+
+    const result = resolve('player', root, { silent: true });
+
+    expect(result.element).toBeNull();
+    expect(result.matchedIndex).toBeNull();
+    expect(warnSpy).not.toHaveBeenCalled();
+
+    warnSpy.mockRestore();
+  });
 });
