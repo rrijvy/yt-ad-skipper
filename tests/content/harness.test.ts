@@ -136,4 +136,43 @@ describe('content harness: fixtured DOM end-to-end scenarios (ENG-07)', () => {
 
     expect(video.currentTime).toBeCloseTo(20 - EXEC_SEEK_MARGIN, 5);
   });
+
+  it('pod: a pod of two adjacent ads with no idle tick between them restores mute/rate exactly once, only at the pod\'s actual end', async () => {
+    const { player, video } = buildPlayerFixture({
+      adShowing: true,
+      muted: false,
+      // A distinctive non-default value so a stray restore-to-1-instead-of-
+      // 1.5 bug would be visible.
+      playbackRate: 1.5,
+      duration: 15,
+      currentTime: 0,
+    });
+
+    const mod = await import('../../src/content/index');
+
+    // Ad 1 of the pod.
+    mod.handleTick();
+    expect(video.currentTime).toBeCloseTo(15 - EXEC_SEEK_MARGIN, 5);
+
+    // Ad 2 starts immediately -- no idle tick, same videoIdentity (location
+    // never changes in this test), currentTime resets to 0, duration
+    // changes at the pod boundary. player.className stays 'ad-showing'
+    // throughout -- the "just touch, no gap" adjacency case.
+    Object.defineProperty(video, 'duration', { value: 20, configurable: true });
+    video.currentTime = 0;
+
+    mod.handleTick();
+
+    expect(video.currentTime).toBeCloseTo(20 - EXEC_SEEK_MARGIN, 5);
+    // Critical: not yet restored -- the pod has not actually ended.
+    expect(video.playbackRate).toBe(1.5);
+    expect(video.muted).toBe(true);
+
+    // The pod's actual end.
+    player.className = '';
+    mod.handleTick();
+
+    expect(video.playbackRate).toBe(1.5);
+    expect(video.muted).toBe(false);
+  });
 });
