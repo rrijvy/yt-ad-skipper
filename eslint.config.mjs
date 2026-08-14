@@ -85,7 +85,7 @@ export default defineConfig(
         'error',
         {
           selector:
-            'Literal[value=/^(\\.ytp-|ytd-[a-z-]+|#movie_player|\\.?ad-showing|\\.?ad-interrupting)/]',
+            'Literal[value=/^(\\.ytp-|ytd-[a-z-]+|#movie_player|\\.?ad-showing|\\.?ad-interrupting|video\\.html5-main-video)/]',
           message: 'ENG-05: YouTube selector strings must live in src/content/selectors/registry.ts.',
         },
       ],
