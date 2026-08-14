@@ -121,12 +121,12 @@ Notes:
   4. A live stream is detected and never seeked, and no false-positive detection can ever seek a real video to its end — the seek is gated on positive ad evidence and a duration sanity check.
   5. The fixtured local DOM harness runs the real content script against a real `<video>` element offline, headless and deterministically, covering the paths above; and reloading the extension with a YouTube tab open tears the previous instance down cleanly — no console throw, no video left muted or stuck at 16x.
 
-**Plans**: 7 plans
+**Plans**: 1/7 plans executed
 
 Plans:
 **Wave 1**
 
-- [ ] 03-01-PLAN.md — Package legitimacy gate + resolve()/registry extensions (silent option, video/liveIndicator entries) + deriveVideoIdentity
+- [x] 03-01-PLAN.md — Package legitimacy gate + resolve()/registry extensions (silent option, video/liveIndicator entries) + deriveVideoIdentity
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -317,7 +317,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Build Skeleton and Packaging Spine | 6/6 | Complete | 2026-08-14 |
 | 2. Pure Decision Core and Selector Registry | 3/3 | Complete | 2026-08-14 |
-| 3. Skip Core | 0/TBD | Not started | - |
+| 3. Skip Core | 1/7 | In Progress|  |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
 | 5. First Store Publish and GitHub Release | 0/TBD | Not started | - |
 | 6. Network and Cosmetic Layers | 0/TBD | Not started | - |

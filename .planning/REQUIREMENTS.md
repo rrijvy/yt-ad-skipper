@@ -15,7 +15,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [ ] **SKIP-04**: A skippable ad is dismissed without the user clicking the skip button
 - [ ] **SKIP-05**: Ad audio is never audible, including during the brief visible frame v1 permits
 - [ ] **SKIP-06**: Ad detection reacts within 300ms of the player entering an ad break
-- [ ] **SKIP-07**: Skipping still works after in-page navigation to another video, with no page reload
+- [x] **SKIP-07**: Skipping still works after in-page navigation to another video, with no page reload
 
 ### Ad Surfaces
 
@@ -30,7 +30,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [ ] **SAFE-01**: Seek, quality, fullscreen, and theater controls behave exactly as they do without the extension
 - [ ] **SAFE-02**: A playback rate the user set before an ad break is restored after it
 - [ ] **SAFE-03**: A user who muted the video themselves stays muted; the extension never unmutes on their behalf
-- [ ] **SAFE-04**: A live stream is detected and never seeked
+- [x] **SAFE-04**: A live stream is detected and never seeked
 - [ ] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
 - [ ] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
 - [ ] **SAFE-07**: The extension survives being reloaded while a YouTube tab is open, without throwing into the page console
@@ -115,7 +115,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SKIP-04 | Phase 3 | Pending |
 | SKIP-05 | Phase 3 | Pending |
 | SKIP-06 | Phase 3 | Pending |
-| SKIP-07 | Phase 3 | Pending |
+| SKIP-07 | Phase 3 | Complete |
 | SURF-01 | Phase 6 | Pending |
 | SURF-02 | Phase 6 | Pending |
 | SURF-03 | Phase 6 | Pending |
@@ -124,7 +124,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SAFE-01 | Phase 3 | Pending |
 | SAFE-02 | Phase 3 | Pending |
 | SAFE-03 | Phase 3 | Pending |
-| SAFE-04 | Phase 3 | Pending |
+| SAFE-04 | Phase 3 | Complete |
 | SAFE-05 | Phase 3 | Pending |
 | SAFE-06 | Phase 3 | Pending |
 | SAFE-07 | Phase 3 | Pending |
