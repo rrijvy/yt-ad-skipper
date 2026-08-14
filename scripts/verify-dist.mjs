@@ -37,6 +37,16 @@ export function verify(distDir, { expectKey }) {
     if (!existsSync(rulePath)) errors.push(`${distDir}: rule_resources path '${rule.path}' does not exist in build output`);
   }
 
+  const iconPaths = Object.values(manifest.icons ?? {});
+  if (iconPaths.length === 0) {
+    errors.push(`${distDir}: manifest.icons is missing or empty`);
+  }
+  for (const iconPath of iconPaths) {
+    if (!existsSync(join(distDir, iconPath))) {
+      errors.push(`${distDir}: icon path '${iconPath}' does not exist in build output`);
+    }
+  }
+
   return errors;
 }
 

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YT Ad Skipper",
+  "version": "0.1.0",
+  "description": "Automatically skips in-stream video ads on YouTube's watch page.",
+  "key": "AAAA",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

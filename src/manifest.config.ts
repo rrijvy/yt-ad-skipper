@@ -14,6 +14,11 @@ export default defineManifest((env) => {
     minimum_chrome_version: '111',
     permissions: ['storage', 'declarativeNetRequest'],
     host_permissions: ['*://*.youtube.com/*'],
+    icons: {
+      '16': 'icons/icon16.png',
+      '48': 'icons/icon48.png',
+      '128': 'icons/icon128.png',
+    },
     background: { service_worker: 'src/background/index.ts', type: 'module' },
     content_scripts: [
       {
@@ -29,7 +34,14 @@ export default defineManifest((env) => {
         world: 'MAIN',
       },
     ],
-    action: { default_popup: 'src/popup/index.html' },
+    action: {
+      default_popup: 'src/popup/index.html',
+      default_icon: {
+        '16': 'icons/icon16.png',
+        '48': 'icons/icon48.png',
+        '128': 'icons/icon128.png',
+      },
+    },
     ...(env.mode === 'unpacked' ? { key: DEV_PUBLIC_KEY } : {}),
   };
 });
