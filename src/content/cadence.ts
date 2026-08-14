@@ -13,6 +13,14 @@ export interface CadenceCallbacks {
 }
 
 /**
+ * Safety net only -- never the primary detection signal. The coalesced
+ * MutationObserver plus the <video> durationchange/loadedmetadata listeners
+ * are what SKIP-06's 300ms budget actually depends on; this interval exists
+ * purely to catch the rare case where neither of those fires.
+ */
+const SAFETY_NET_POLL_MS = 1000;
+
+/**
  * Wires the ROADMAP-locked, three-layered detection cadence -- a coalesced
  * MutationObserver on the player's class attribute (primary signal), video
  * event listeners for the duration-unknown window, a yt-navigate-finish
@@ -57,6 +65,36 @@ export function startCadence(callbacks: CadenceCallbacks): AbortController {
       observer.disconnect();
     });
   }
+
+  // Absence here is not drift -- there may be no <video> yet at
+  // cadence-start, matching Plan 03-03's own scoped-call convention.
+  const video = resolve('video', player ?? document, { silent: true }).element;
+  if (video instanceof HTMLVideoElement) {
+    // { signal } auto-removes these listeners on abort -- no manual
+    // removeEventListener bookkeeping needed.
+    video.addEventListener('durationchange', scheduleTick, { signal });
+    video.addEventListener('loadedmetadata', scheduleTick, { signal });
+  }
+
+  // Hands navigation entirely to the caller -- never calls onTick directly
+  // from this handler. Also auto-removed on abort via the same signal.
+  document.addEventListener(
+    'yt-navigate-finish',
+    () => {
+      callbacks.onNavigate();
+    },
+    { capture: true, signal },
+  );
+
+  // setInterval/clearInterval are not natively AbortSignal-aware (unlike
+  // addEventListener's { signal } option), so this needs an explicit
+  // abort-listener bridge.
+  const intervalId = setInterval(() => {
+    callbacks.onTick();
+  }, SAFETY_NET_POLL_MS);
+  signal.addEventListener('abort', () => {
+    clearInterval(intervalId);
+  });
 
   callbacks.onTick();
 
