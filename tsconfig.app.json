@@ -10,5 +10,6 @@
     "composite": true,
     "outDir": "./dist-types/app"
   },
-  "include": ["src/background/**/*.ts", "src/content/**/*.ts", "src/popup/**/*.ts", "src/manifest.config.ts", "src/dev-key.ts", "package.json"]
+  "include": ["src/background/**/*.ts", "src/content/**/*.ts", "src/popup/**/*.ts", "src/manifest.config.ts", "src/dev-key.ts", "package.json"],
+  "references": [{ "path": "./tsconfig.core.json" }]
 }
