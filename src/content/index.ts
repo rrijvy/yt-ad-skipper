@@ -75,6 +75,9 @@ export function teardown(): void {
   const player = resolve('player', document).element;
   const video = player ? resolveVideoElement(player) : null;
 
+  // Restore-before-abort ordering (T-03-11) -- confirmed by
+  // index.test.ts's "restore-before-abort" regression test: applyActions()
+  // must complete before sessionController.abort() runs, never the reverse.
   const [nextState, actions] = decide(state, { type: 'teardown' });
   state = nextState;
   applyActions(video, actions);
