@@ -121,7 +121,7 @@ Notes:
   4. A live stream is detected and never seeked, and no false-positive detection can ever seek a real video to its end — the seek is gated on positive ad evidence and a duration sanity check.
   5. The fixtured local DOM harness runs the real content script against a real `<video>` element offline, headless and deterministically, covering the paths above; and reloading the extension with a YouTube tab open tears the previous instance down cleanly — no console throw, no video left muted or stuck at 16x.
 
-**Plans**: 1/7 plans executed
+**Plans**: 2/7 plans executed
 
 Plans:
 **Wave 1**
@@ -130,7 +130,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-02-PLAN.md — settings.ts (D-03 individual-key storage read) + context.ts (contextAlive liveness check)
+- [x] 03-02-PLAN.md — settings.ts (D-03 individual-key storage read) + context.ts (contextAlive liveness check)
 - [ ] 03-03-PLAN.md — snapshot.ts (PlayerSnapshot construction: video resolution, isLive defense-in-depth)
 - [ ] 03-04-PLAN.md — executor.ts (Action[] -> real <video> mutations: mute-before-seek ordering, unconditional restore, seek margin)
 - [ ] 03-05-PLAN.md — cadence.ts (three-layered detection: coalesced MutationObserver, video events, yt-navigate-finish, safety-net poll)
@@ -317,7 +317,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Build Skeleton and Packaging Spine | 6/6 | Complete | 2026-08-14 |
 | 2. Pure Decision Core and Selector Registry | 3/3 | Complete | 2026-08-14 |
-| 3. Skip Core | 1/7 | In Progress|  |
+| 3. Skip Core | 2/7 | In Progress|  |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
 | 5. First Store Publish and GitHub Release | 0/TBD | Not started | - |
 | 6. Network and Cosmetic Layers | 0/TBD | Not started | - |

@@ -33,7 +33,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [x] **SAFE-04**: A live stream is detected and never seeked
 - [ ] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
 - [ ] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
-- [ ] **SAFE-07**: The extension survives being reloaded while a YouTube tab is open, without throwing into the page console
+- [x] **SAFE-07**: The extension survives being reloaded while a YouTube tab is open, without throwing into the page console
 - [ ] **SAFE-08**: YouTube's anti-adblock dialog never leaves playback permanently blocked
 
 ### User Control
@@ -127,7 +127,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SAFE-04 | Phase 3 | Complete |
 | SAFE-05 | Phase 3 | Pending |
 | SAFE-06 | Phase 3 | Pending |
-| SAFE-07 | Phase 3 | Pending |
+| SAFE-07 | Phase 3 | Complete |
 | SAFE-08 | Phase 7 | Pending |
 | CTRL-01 | Phase 4 | Pending |
 | CTRL-02 | Phase 4 | Pending |

@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 status: unknown
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-08-14T03:44:03.237Z"
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-08-14T03:52:03.068Z"
 progress:
-  total_phases: 7
+  total_phases: 3
   completed_phases: 2
   total_plans: 16
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 3
-Plan: 01 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Plan: 2 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Plan: 01 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocke
 | Phase 02 P02 | 8min | 2 tasks | 6 files |
 | Phase 02 P03 | 6min | 1 tasks | 4 files |
 | Phase 3 P01 | 5min | 3 tasks | 8 files |
+| Phase 03-skip-core P02 | 8min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 02-03]: Fixed a pre-existing eslint projectService default-project file-count overflow via a real tsconfig.tests.json composite project (referenced from root tsconfig.json), not by raising typescript-eslint's maximumDefaultProjectFileMatchCount escape hatch
 - [Phase ?]: [Phase 03-01]: happy-dom and @webext-core/fake-browser approved for install after human review of the SUS-flagged (too-new heuristic false positive) package-legitimacy checkpoint
 - [Phase ?]: [Phase 03-01]: resolve() extended with an additive ResolveOptions.silent option (default false) instead of a second query function, preserving all Phase 2 call sites unchanged; liveIndicator registry entry stores '.ytp-live' with a leading dot per the adShowingClass convention
+- [Phase ?]: [Phase 03-02]: contextAlive() widens chrome.runtime's type to typeof chrome.runtime | undefined before the optional-chain read -- @types/chrome types it as always-present, but it's actually undefined post-invalidation; the cast keeps type-aware lint honest instead of suppressing the rule
 
 ### Pending Todos
 
@@ -105,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T03:44:03.217Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-08-14T03:52:03.043Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
