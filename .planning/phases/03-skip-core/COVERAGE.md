@@ -1,0 +1,1 @@
+No external API integration: Phase 3 manipulates YouTube's own page DOM directly via `chrome.storage.local`/`chrome.runtime` (already-used `chrome.*` extension APIs) and the DOM APIs on the page's own `<video>`/player elements -- no third-party API, SDK, REST/gRPC endpoint, or webhook is integrated in this phase.

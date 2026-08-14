@@ -121,7 +121,17 @@ Notes:
   4. A live stream is detected and never seeked, and no false-positive detection can ever seek a real video to its end — the seek is gated on positive ad evidence and a duration sanity check.
   5. The fixtured local DOM harness runs the real content script against a real `<video>` element offline, headless and deterministically, covering the paths above; and reloading the extension with a YouTube tab open tears the previous instance down cleanly — no console throw, no video left muted or stuck at 16x.
 
-**Plans**: TBD
+**Plans**: 7 plans
+
+Plans:
+
+- [ ] 03-01-PLAN.md — Package legitimacy gate + resolve()/registry extensions (silent option, video/liveIndicator entries) + deriveVideoIdentity
+- [ ] 03-02-PLAN.md — settings.ts (D-03 individual-key storage read) + context.ts (contextAlive liveness check)
+- [ ] 03-03-PLAN.md — snapshot.ts (PlayerSnapshot construction: video resolution, isLive defense-in-depth)
+- [ ] 03-04-PLAN.md — executor.ts (Action[] -> real <video> mutations: mute-before-seek ordering, unconditional restore, seek margin)
+- [ ] 03-05-PLAN.md — cadence.ts (three-layered detection: coalesced MutationObserver, video events, yt-navigate-finish, safety-net poll)
+- [ ] 03-06-PLAN.md — index.ts orchestrator (wires cadence -> snapshot -> decide -> executor -> D-02 ad-gated click pass)
+- [ ] 03-07-PLAN.md — Tier 2 fixtured DOM harness (ENG-07) + consolidated manual verification (SAFE-01, SKIP-06, seek-margin, SAFE-06)
 
 Notes:
 
