@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 status: unknown
-stopped_at: Completed 03-04-PLAN.md
-last_updated: "2026-08-14T03:53:40.497Z"
+stopped_at: Completed 03-05-PLAN.md
+last_updated: "2026-08-14T03:55:48.949Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 16
-  completed_plans: 12
+  completed_plans: 13
 ---
 
 # Project State
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 3
-Plan: 3 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Plan: 4 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
 
 ## Performance Metrics
 
@@ -63,6 +63,7 @@ Plan: 3 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked
 | Phase 3 P01 | 5min | 3 tasks | 8 files |
 | Phase 03-skip-core P02 | 8min | 2 tasks | 4 files |
 | Phase 3 P04 | 15min | 2 tasks | 2 files |
+| Phase 03 P05 | 15min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-02]: contextAlive() widens chrome.runtime's type to typeof chrome.runtime | undefined before the optional-chain read -- @types/chrome types it as always-present, but it's actually undefined post-invalidation; the cast keeps type-aware lint honest instead of suppressing the rule
 - [Phase ?]: [Phase 03-04]: EXEC_SEEK_MARGIN=0.1 kept meaningfully under decide.ts's SEEK_EPSILON=0.25 so the executor's seek write composes with decide()'s own re-issue guard
 - [Phase ?]: [Phase 03-04]: restore-mute and restore-playback-rate apply unconditionally -- no read-before-write guard on the current video state, per RESEARCH.md's anti-pattern warning
+- [Phase ?]: [Phase 03-05]: await vi.advanceTimersByTimeAsync(16) alone flushes both the MutationObserver microtask and the coalescing requestAnimationFrame callback under this project's Vitest 4.1.10/happy-dom 20.11.2 combination -- no extra Promise.resolve() needed
 
 ### Pending Todos
 
@@ -110,6 +112,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T03:53:40.477Z
-Stopped at: Completed 03-04-PLAN.md
+Last session: 2026-08-14T03:55:48.926Z
+Stopped at: Completed 03-05-PLAN.md
 Resume file: None

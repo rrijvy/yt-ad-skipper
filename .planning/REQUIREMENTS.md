@@ -9,12 +9,12 @@ Scope was settled during questioning and then corrected against `.planning/resea
 
 ### Ad Suppression
 
-- [ ] **SKIP-01**: A pre-roll ad on the watch page does not delay the real video by more than one second
-- [ ] **SKIP-02**: A mid-roll ad does not interrupt playback for more than one second
+- [x] **SKIP-01**: A pre-roll ad on the watch page does not delay the real video by more than one second
+- [x] **SKIP-02**: A mid-roll ad does not interrupt playback for more than one second
 - [ ] **SKIP-03**: An ad pod (several ads back to back) is fully cleared, not just its first ad
 - [ ] **SKIP-04**: A skippable ad is dismissed without the user clicking the skip button
 - [x] **SKIP-05**: Ad audio is never audible, including during the brief visible frame v1 permits
-- [ ] **SKIP-06**: Ad detection reacts within 300ms of the player entering an ad break
+- [x] **SKIP-06**: Ad detection reacts within 300ms of the player entering an ad break
 - [x] **SKIP-07**: Skipping still works after in-page navigation to another video, with no page reload
 
 ### Ad Surfaces
@@ -109,12 +109,12 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SKIP-01 | Phase 3 | Pending |
-| SKIP-02 | Phase 3 | Pending |
+| SKIP-01 | Phase 3 | Complete |
+| SKIP-02 | Phase 3 | Complete |
 | SKIP-03 | Phase 3 | Pending |
 | SKIP-04 | Phase 3 | Pending |
 | SKIP-05 | Phase 3 | Complete |
-| SKIP-06 | Phase 3 | Pending |
+| SKIP-06 | Phase 3 | Complete |
 | SKIP-07 | Phase 3 | Complete |
 | SURF-01 | Phase 6 | Pending |
 | SURF-02 | Phase 6 | Pending |
