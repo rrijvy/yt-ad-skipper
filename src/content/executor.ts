@@ -44,7 +44,13 @@ export function applyAction(video: HTMLVideoElement | null, action: Action): voi
 
   switch (action.type) {
     case 'mute': {
-      video.muted = true;
+      try {
+        video.muted = true;
+      } catch {
+        // Some ad players reject muted writes, or the element detaches
+        // mid-operation -- content.js's own established precedent for
+        // fallible player-DOM writes.
+      }
       break;
     }
     case 'seek': {
@@ -60,7 +66,16 @@ export function applyAction(video: HTMLVideoElement | null, action: Action): voi
     case 'restore-mute': {
       // Unconditional -- decide() already resolved when to restore and to
       // what; no read-before-write guard on the current video.muted value.
-      video.muted = action.to;
+      try {
+        video.muted = action.to;
+      } catch {
+        // Some ad players reject muted writes, or the element detaches
+        // mid-operation -- content.js's own established precedent for
+        // fallible player-DOM writes. Guarding this write matters more than
+        // the others: teardown() calls applyActions() with a
+        // 'restore-mute' action, and an uncaught throw here would skip
+        // teardown()'s subsequent sessionController?.abort() call.
+      }
       break;
     }
     case 'restore-playback-rate': {
