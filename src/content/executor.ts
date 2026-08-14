@@ -17,6 +17,20 @@ import type { Action } from '../core/types';
 export const EXEC_SEEK_MARGIN = 0.1;
 
 /**
+ * Shared by 'restore-playback-rate' and 'set-playback-rate': both write
+ * video.playbackRate wrapped in the same try/catch-and-ignore pattern as
+ * the seek write, since some ad players reject playbackRate writes too.
+ */
+function writeRateOrIgnore(video: HTMLVideoElement, value: number): void {
+  try {
+    video.playbackRate = value;
+  } catch {
+    // Some ad players reject playbackRate writes, or the element detaches
+    // mid-operation.
+  }
+}
+
+/**
  * applyAction(video, action) -- the only place decide()'s Action output
  * becomes a real video.muted / video.currentTime / video.playbackRate
  * write. Applies the action faithfully and unconditionally: decide() has
@@ -43,11 +57,23 @@ export function applyAction(video: HTMLVideoElement | null, action: Action): voi
       }
       break;
     }
-    case 'restore-mute':
-    case 'restore-playback-rate':
-    case 'set-playback-rate': {
-      // Filled in by Task 2.
+    case 'restore-mute': {
+      // Unconditional -- decide() already resolved when to restore and to
+      // what; no read-before-write guard on the current video.muted value.
+      video.muted = action.to;
       break;
+    }
+    case 'restore-playback-rate': {
+      writeRateOrIgnore(video, action.to);
+      break;
+    }
+    case 'set-playback-rate': {
+      writeRateOrIgnore(video, action.rate);
+      break;
+    }
+    default: {
+      const _exhaustive: never = action;
+      return _exhaustive;
     }
   }
 }
