@@ -52,9 +52,7 @@ export function decide(state: DecisionState, signal: Signal): [DecisionState, Ac
         return [{ phase: 'idle' }, []];
       }
 
-      const isRisingEdge =
-        state.phase === 'idle' ||
-        (state.phase === 'ad-active' && state.videoIdentity !== signal.videoIdentity);
+      const isRisingEdge = state.phase === 'idle' || state.videoIdentity !== signal.videoIdentity;
 
       const nextState: DecisionState = isRisingEdge
         ? {
