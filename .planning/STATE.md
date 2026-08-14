@@ -2,14 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
+current_phase: 02
+current_phase_name: pure-decision-core-and-selector-registry
 status: unknown
-stopped_at: Completed 01-06-PLAN.md
-last_updated: "2026-08-13T19:56:53.692Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-08-14T02:06:50.456Z"
 progress:
-  total_phases: 7
+  total_phases: 2
   completed_phases: 1
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 9
+  completed_plans: 7
 ---
 
 # Project State
@@ -19,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-08-14)
 
 **Core value:** A YouTube video plays start to finish without an ad interrupting it — reliably, on the watch page, every time.
-**Current focus:** Phase 2 — pure-decision-core-and-selector-registry
+**Current focus:** Phase 02 — pure-decision-core-and-selector-registry
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (pure-decision-core-and-selector-registry) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -56,6 +58,7 @@ Plan: Not started
 | Phase 01 P04 | 8min | 2 tasks | 9 files |
 | Phase 01 P05 | 25min | 2 tasks | 9 files |
 | Phase 01 P06 | 20min | 2 tasks | 0 files |
+| Phase 02 P01 | 6min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -78,6 +81,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 01-06] Both manual verification checkpoints (Load unpacked, Windows HMR spike) approved by direct human observation; Windows/CRXJS/Vite-8 HMR risk is now CLEARED, not just downgraded
 - [Phase ?]: [Phase 01-06] npm run dev writes its live output to plain dist/, distinct from dist/local/ (the one-shot build:local snapshot) -- loading dist/local/ while npm run dev is running silently defeats HMR with no error
 - [Phase 02 planning]: The selector-literal ESLint regex (in eslint.config.mjs, restricting raw selector strings to src/content/selectors/registry.ts) is a living pattern, not a one-time artifact -- Phase 3+ will add new selector families that must match or extend it. Whoever touches selectors in a later phase should check this rule still covers the new call sites, not just add code that happens to pass it.
+- [Phase ?]: [Phase 02-01]: Purity boundary enforced via tsconfig.core.json (lib=[ES2022], types=[]) as a compile-time gate rather than lint convention -- src/core/** cannot reference document/window/chrome
+- [Phase ?]: [Phase 02-01]: MAX_PLAUSIBLE_AD_SECONDS=120 and SEEK_EPSILON=0.25 constants guard decide()'s seek action against the 3600s adversarial-duration case
 
 ### Pending Todos
 
@@ -92,6 +97,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14
-Stopped at: Phase 1 complete, ready to plan Phase 2
+Last session: 2026-08-14T02:06:50.439Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

@@ -49,8 +49,8 @@ Scope was settled during questioning and then corrected against `.planning/resea
 
 - [x] **ENG-01**: The project builds from TypeScript sources to a loadable unpacked extension with one command
 - [x] **ENG-02**: The build type-checks under `strict` with no `any` in first-party code
-- [ ] **ENG-03**: Ad-decision logic is a pure function with no DOM access and no `chrome.*` imports
-- [ ] **ENG-04**: Every ad-decision branch, including NaN duration, ad pods, element swap, and live streams, has a unit test
+- [x] **ENG-03**: Ad-decision logic is a pure function with no DOM access and no `chrome.*` imports
+- [x] **ENG-04**: Every ad-decision branch, including NaN duration, ad pods, element swap, and live streams, has a unit test
 - [ ] **ENG-05**: DOM selectors are defined in a single registry module that every consumer imports
 - [ ] **ENG-06**: A selector that stops matching is detectable at runtime, identifying which one broke
 - [ ] **ENG-07**: A fixtured local DOM harness exercises the content script against a real `<video>` element with no network access
@@ -137,8 +137,8 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | CTRL-06 | Phase 4 | Pending |
 | ENG-01 | Phase 1 | Complete |
 | ENG-02 | Phase 1 | Complete |
-| ENG-03 | Phase 2 | Pending |
-| ENG-04 | Phase 2 | Pending |
+| ENG-03 | Phase 2 | Complete |
+| ENG-04 | Phase 2 | Complete |
 | ENG-05 | Phase 2 | Pending |
 | ENG-06 | Phase 2 | Pending |
 | ENG-07 | Phase 3 | Pending |
