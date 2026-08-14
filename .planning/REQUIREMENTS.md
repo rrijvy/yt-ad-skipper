@@ -13,7 +13,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [ ] **SKIP-02**: A mid-roll ad does not interrupt playback for more than one second
 - [ ] **SKIP-03**: An ad pod (several ads back to back) is fully cleared, not just its first ad
 - [ ] **SKIP-04**: A skippable ad is dismissed without the user clicking the skip button
-- [ ] **SKIP-05**: Ad audio is never audible, including during the brief visible frame v1 permits
+- [x] **SKIP-05**: Ad audio is never audible, including during the brief visible frame v1 permits
 - [ ] **SKIP-06**: Ad detection reacts within 300ms of the player entering an ad break
 - [x] **SKIP-07**: Skipping still works after in-page navigation to another video, with no page reload
 
@@ -28,8 +28,8 @@ Scope was settled during questioning and then corrected against `.planning/resea
 ### Not Breaking Things
 
 - [ ] **SAFE-01**: Seek, quality, fullscreen, and theater controls behave exactly as they do without the extension
-- [ ] **SAFE-02**: A playback rate the user set before an ad break is restored after it
-- [ ] **SAFE-03**: A user who muted the video themselves stays muted; the extension never unmutes on their behalf
+- [x] **SAFE-02**: A playback rate the user set before an ad break is restored after it
+- [x] **SAFE-03**: A user who muted the video themselves stays muted; the extension never unmutes on their behalf
 - [x] **SAFE-04**: A live stream is detected and never seeked
 - [ ] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
 - [ ] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
@@ -113,7 +113,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SKIP-02 | Phase 3 | Pending |
 | SKIP-03 | Phase 3 | Pending |
 | SKIP-04 | Phase 3 | Pending |
-| SKIP-05 | Phase 3 | Pending |
+| SKIP-05 | Phase 3 | Complete |
 | SKIP-06 | Phase 3 | Pending |
 | SKIP-07 | Phase 3 | Complete |
 | SURF-01 | Phase 6 | Pending |
@@ -122,8 +122,8 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SURF-04 | Phase 6 | Pending |
 | SURF-05 | Phase 6 | Pending |
 | SAFE-01 | Phase 3 | Pending |
-| SAFE-02 | Phase 3 | Pending |
-| SAFE-03 | Phase 3 | Pending |
+| SAFE-02 | Phase 3 | Complete |
+| SAFE-03 | Phase 3 | Complete |
 | SAFE-04 | Phase 3 | Complete |
 | SAFE-05 | Phase 3 | Pending |
 | SAFE-06 | Phase 3 | Pending |
