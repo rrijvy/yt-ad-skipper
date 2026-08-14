@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 status: unknown
-stopped_at: Completed 03-06-PLAN.md
-last_updated: "2026-08-14T04:11:31.110Z"
+stopped_at: Completed 03-07-PLAN.md
+last_updated: "2026-08-14T04:19:08.398Z"
 progress:
-  total_phases: 7
-  completed_phases: 2
+  total_phases: 3
+  completed_phases: 3
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 # Project State
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 3
-Plan: 6 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Plan: 7 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Plan: 6 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked
 | Phase 03 P05 | 15min | 2 tasks | 2 files |
 | Phase 03 P03 | 9min | 2 tasks | 3 files |
 | Phase 03-skip-core P06 | 14min | 2 tasks | 5 files |
+| Phase 03-skip-core P07 | 4min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -105,6 +106,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-06]: handleTick() gates in this order -- contextAlive() first (teardown+return), then settings.enabled/skipVideoAds, then player resolution -- before any decide() call
 - [Phase ?]: [Phase 03-06]: teardown() re-resolves the current player/video itself rather than trusting a cached reference, applies restore actions, then aborts sessionController -- restore-before-abort ordering proven by a regression test (ENG-07)
 - [Phase ?]: [Phase 03-06]: fixed a real npm run build/verify regression -- lint-permissions.mjs false-positived on chrome.runtime once index.ts finally bundled context.ts's contextAlive(); chrome.runtime is not permission-gated in Chrome's manifest model, so it's now exempted via ALWAYS_AVAILABLE_NAMESPACES
+- [Phase ?]: [Phase 03-07]: Tier 2 fixtured DOM harness (pre-roll/mid-roll/pod scenarios) passed against the existing composition on first write -- kept as permanent regression guards, no composition bug surfaced
+- [Phase ?]: [Phase 03-07]: Four manual-only verifications (SAFE-01 controls, SKIP-06 timing, RESEARCH.md A1 seek-margin, SAFE-06 Premium) embedded as human-check items for end-of-phase harvest into 03-UAT.md, not performed by the executor
 
 ### Pending Todos
 
@@ -119,6 +122,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T04:11:31.088Z
-Stopped at: Completed 03-06-PLAN.md
+Last session: 2026-08-14T04:19:08.377Z
+Stopped at: Completed 03-07-PLAN.md
 Resume file: None
