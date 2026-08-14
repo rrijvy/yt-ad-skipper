@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 status: unknown
-stopped_at: Completed 03-03-PLAN.md
-last_updated: "2026-08-14T03:56:55.487Z"
+stopped_at: Completed 03-06-PLAN.md
+last_updated: "2026-08-14T04:11:31.110Z"
 progress:
-  total_phases: 7
+  total_phases: 3
   completed_phases: 2
   total_plans: 16
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 3
-Plan: 5 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Plan: 6 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
 
 ## Performance Metrics
 
@@ -65,6 +65,7 @@ Plan: 5 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked
 | Phase 3 P04 | 15min | 2 tasks | 2 files |
 | Phase 03 P05 | 15min | 2 tasks | 2 files |
 | Phase 03 P03 | 9min | 2 tasks | 3 files |
+| Phase 03-skip-core P06 | 14min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -101,6 +102,9 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-05]: await vi.advanceTimersByTimeAsync(16) alone flushes both the MutationObserver microtask and the coalescing requestAnimationFrame callback under this project's Vitest 4.1.10/happy-dom 20.11.2 combination -- no extra Promise.resolve() needed
 - [Phase ?]: [Phase 03-03]: adShowingClass/liveIndicator queried from document, not player, in buildSnapshot -- Element.querySelector() never matches its own calling element; the class lands on the player element itself per content.js/FEATURES.md, so querying from player as the plan literally specified would have made adShowing permanently false against real YouTube DOM
 - [Phase ?]: [Phase 03-03]: tsconfig.app.json gained a project reference to tsconfig.core.json -- pre-existing TS6307 blocker shared with 03-04's executor.ts, fixed once for both plans
+- [Phase ?]: [Phase 03-06]: handleTick() gates in this order -- contextAlive() first (teardown+return), then settings.enabled/skipVideoAds, then player resolution -- before any decide() call
+- [Phase ?]: [Phase 03-06]: teardown() re-resolves the current player/video itself rather than trusting a cached reference, applies restore actions, then aborts sessionController -- restore-before-abort ordering proven by a regression test (ENG-07)
+- [Phase ?]: [Phase 03-06]: fixed a real npm run build/verify regression -- lint-permissions.mjs false-positived on chrome.runtime once index.ts finally bundled context.ts's contextAlive(); chrome.runtime is not permission-gated in Chrome's manifest model, so it's now exempted via ALWAYS_AVAILABLE_NAMESPACES
 
 ### Pending Todos
 
@@ -115,6 +119,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T03:56:38.105Z
-Stopped at: Completed 03-03-PLAN.md
+Last session: 2026-08-14T04:11:31.088Z
+Stopped at: Completed 03-06-PLAN.md
 Resume file: None

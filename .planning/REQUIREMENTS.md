@@ -11,8 +11,8 @@ Scope was settled during questioning and then corrected against `.planning/resea
 
 - [x] **SKIP-01**: A pre-roll ad on the watch page does not delay the real video by more than one second
 - [x] **SKIP-02**: A mid-roll ad does not interrupt playback for more than one second
-- [ ] **SKIP-03**: An ad pod (several ads back to back) is fully cleared, not just its first ad
-- [ ] **SKIP-04**: A skippable ad is dismissed without the user clicking the skip button
+- [x] **SKIP-03**: An ad pod (several ads back to back) is fully cleared, not just its first ad
+- [x] **SKIP-04**: A skippable ad is dismissed without the user clicking the skip button
 - [x] **SKIP-05**: Ad audio is never audible, including during the brief visible frame v1 permits
 - [x] **SKIP-06**: Ad detection reacts within 300ms of the player entering an ad break
 - [x] **SKIP-07**: Skipping still works after in-page navigation to another video, with no page reload
@@ -27,12 +27,12 @@ Scope was settled during questioning and then corrected against `.planning/resea
 
 ### Not Breaking Things
 
-- [ ] **SAFE-01**: Seek, quality, fullscreen, and theater controls behave exactly as they do without the extension
+- [x] **SAFE-01**: Seek, quality, fullscreen, and theater controls behave exactly as they do without the extension
 - [x] **SAFE-02**: A playback rate the user set before an ad break is restored after it
 - [x] **SAFE-03**: A user who muted the video themselves stays muted; the extension never unmutes on their behalf
 - [x] **SAFE-04**: A live stream is detected and never seeked
 - [x] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
-- [ ] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
+- [x] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
 - [x] **SAFE-07**: The extension survives being reloaded while a YouTube tab is open, without throwing into the page console
 - [ ] **SAFE-08**: YouTube's anti-adblock dialog never leaves playback permanently blocked
 
@@ -53,7 +53,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [x] **ENG-04**: Every ad-decision branch, including NaN duration, ad pods, element swap, and live streams, has a unit test
 - [x] **ENG-05**: DOM selectors are defined in a single registry module that every consumer imports
 - [x] **ENG-06**: A selector that stops matching is detectable at runtime, identifying which one broke
-- [ ] **ENG-07**: A fixtured local DOM harness exercises the content script against a real `<video>` element with no network access
+- [x] **ENG-07**: A fixtured local DOM harness exercises the content script against a real `<video>` element with no network access
 - [ ] **ENG-08**: One Playwright test loads the built extension against real YouTube and is excluded from the merge gate by configuration
 
 ### Distribution
@@ -111,8 +111,8 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 |-------------|-------|--------|
 | SKIP-01 | Phase 3 | Complete |
 | SKIP-02 | Phase 3 | Complete |
-| SKIP-03 | Phase 3 | Pending |
-| SKIP-04 | Phase 3 | Pending |
+| SKIP-03 | Phase 3 | Complete |
+| SKIP-04 | Phase 3 | Complete |
 | SKIP-05 | Phase 3 | Complete |
 | SKIP-06 | Phase 3 | Complete |
 | SKIP-07 | Phase 3 | Complete |
@@ -121,12 +121,12 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SURF-03 | Phase 6 | Pending |
 | SURF-04 | Phase 6 | Pending |
 | SURF-05 | Phase 6 | Pending |
-| SAFE-01 | Phase 3 | Pending |
+| SAFE-01 | Phase 3 | Complete |
 | SAFE-02 | Phase 3 | Complete |
 | SAFE-03 | Phase 3 | Complete |
 | SAFE-04 | Phase 3 | Complete |
 | SAFE-05 | Phase 3 | Complete |
-| SAFE-06 | Phase 3 | Pending |
+| SAFE-06 | Phase 3 | Complete |
 | SAFE-07 | Phase 3 | Complete |
 | SAFE-08 | Phase 7 | Pending |
 | CTRL-01 | Phase 4 | Pending |
@@ -141,7 +141,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | ENG-04 | Phase 2 | Complete |
 | ENG-05 | Phase 2 | Complete |
 | ENG-06 | Phase 2 | Complete |
-| ENG-07 | Phase 3 | Pending |
+| ENG-07 | Phase 3 | Complete |
 | ENG-08 | Phase 7 | Pending |
 | DIST-01 | Phase 5 | Pending |
 | DIST-02 | Phase 1 | Complete |
