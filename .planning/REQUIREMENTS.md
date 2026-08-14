@@ -31,7 +31,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [x] **SAFE-02**: A playback rate the user set before an ad break is restored after it
 - [x] **SAFE-03**: A user who muted the video themselves stays muted; the extension never unmutes on their behalf
 - [x] **SAFE-04**: A live stream is detected and never seeked
-- [ ] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
+- [x] **SAFE-05**: The extension never seeks a real video to its end on a false-positive ad detection
 - [ ] **SAFE-06**: A YouTube Premium user, who is served no ads, sees no behavioural difference
 - [x] **SAFE-07**: The extension survives being reloaded while a YouTube tab is open, without throwing into the page console
 - [ ] **SAFE-08**: YouTube's anti-adblock dialog never leaves playback permanently blocked
@@ -125,7 +125,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | SAFE-02 | Phase 3 | Complete |
 | SAFE-03 | Phase 3 | Complete |
 | SAFE-04 | Phase 3 | Complete |
-| SAFE-05 | Phase 3 | Pending |
+| SAFE-05 | Phase 3 | Complete |
 | SAFE-06 | Phase 3 | Pending |
 | SAFE-07 | Phase 3 | Complete |
 | SAFE-08 | Phase 7 | Pending |

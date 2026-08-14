@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 status: unknown
-stopped_at: Completed 03-05-PLAN.md
-last_updated: "2026-08-14T03:55:48.949Z"
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-08-14T03:56:55.487Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 16
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 3
-Plan: 4 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Plan: 5 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Plan: 4 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked
 | Phase 03-skip-core P02 | 8min | 2 tasks | 4 files |
 | Phase 3 P04 | 15min | 2 tasks | 2 files |
 | Phase 03 P05 | 15min | 2 tasks | 2 files |
+| Phase 03 P03 | 9min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -98,6 +99,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-04]: EXEC_SEEK_MARGIN=0.1 kept meaningfully under decide.ts's SEEK_EPSILON=0.25 so the executor's seek write composes with decide()'s own re-issue guard
 - [Phase ?]: [Phase 03-04]: restore-mute and restore-playback-rate apply unconditionally -- no read-before-write guard on the current video state, per RESEARCH.md's anti-pattern warning
 - [Phase ?]: [Phase 03-05]: await vi.advanceTimersByTimeAsync(16) alone flushes both the MutationObserver microtask and the coalescing requestAnimationFrame callback under this project's Vitest 4.1.10/happy-dom 20.11.2 combination -- no extra Promise.resolve() needed
+- [Phase ?]: [Phase 03-03]: adShowingClass/liveIndicator queried from document, not player, in buildSnapshot -- Element.querySelector() never matches its own calling element; the class lands on the player element itself per content.js/FEATURES.md, so querying from player as the plan literally specified would have made adShowing permanently false against real YouTube DOM
+- [Phase ?]: [Phase 03-03]: tsconfig.app.json gained a project reference to tsconfig.core.json -- pre-existing TS6307 blocker shared with 03-04's executor.ts, fixed once for both plans
 
 ### Pending Todos
 
@@ -112,6 +115,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T03:55:48.926Z
-Stopped at: Completed 03-05-PLAN.md
+Last session: 2026-08-14T03:56:38.105Z
+Stopped at: Completed 03-03-PLAN.md
 Resume file: None
