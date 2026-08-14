@@ -20,4 +20,9 @@ describe('lint-permissions', () => {
     const { errors } = lintPermissions('tests/fixtures/bundle-samples/declared-and-used', ['storage']);
     expect(errors).toEqual([]);
   });
+
+  it('produces no errors for chrome.runtime even with an empty permissions array -- not permission-gated', () => {
+    const { errors } = lintPermissions('tests/fixtures/bundle-samples/always-available-namespace', []);
+    expect(errors).toEqual([]);
+  });
 });

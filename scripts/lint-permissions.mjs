@@ -7,6 +7,18 @@ const PERMISSION_TO_NAMESPACE = {
   declarativeNetRequest: 'chrome.declarativeNetRequest',
 };
 
+/**
+ * Namespaces every Chrome extension may call with no manifest permission
+ * declaration at all -- per
+ * developer.chrome.com/docs/extensions/reference/permissions-list,
+ * `chrome.runtime` (extension id/lifecycle/context-liveness) is not
+ * permission-gated. A bundle calling it is never a permissions-review
+ * liability, so it is exempt from the "used but undeclared" check below
+ * (distinct from a namespace like `chrome.tabs`, which genuinely does need
+ * a manifest permission this project simply hasn't mapped yet).
+ */
+const ALWAYS_AVAILABLE_NAMESPACES = new Set(['chrome.runtime']);
+
 function walkJsFiles(dir) {
   const out = [];
   if (!existsSync(dir)) return out;
@@ -38,6 +50,7 @@ export function lintPermissions(distDir, manifestPermissions) {
   );
 
   for (const used of usedNamespaces) {
+    if (ALWAYS_AVAILABLE_NAMESPACES.has(used)) continue;
     if (!declaredNamespaces.has(used)) {
       errors.push(`${distDir}: bundle calls '${used}' but no manifest permission declares it`);
     }
