@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 05
 current_phase_name: first-store-publish-and-github-release
 status: unknown
-stopped_at: Completed 05-04-PLAN.md
-last_updated: "2026-08-14T10:59:02.598Z"
+stopped_at: Completed 05-03-PLAN.md
+last_updated: "2026-08-14T11:02:29.449Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 22
-  completed_plans: 19
+  completed_plans: 20
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 05 (first-store-publish-and-github-release) — EXECUTING
-Plan: 3 of 6
+Plan: 4 of 6
 
 ## Performance Metrics
 
@@ -71,6 +71,7 @@ Plan: 3 of 6
 | Phase 05 P02 | 8min | 1 tasks | 4 files |
 | Phase 05 P01 | 13min | 2 tasks | 13 files |
 | Phase 05 P04 | 12min | 2 tasks | 2 files |
+| Phase 05 P03 | 12min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -117,6 +118,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 05-01]: Icon paths (icons/icon16.png etc.) in manifest.config.ts resolve relative to project root, reusing the existing repo-root icons/ directory from the plain-JS prototype -- no new production PNGs needed
 - [Phase ?]: [Phase 05-04]: README purpose sentence is now machine-checked against scripts/verify-dist.mjs's EXPECTED_DESCRIPTION via a marker-extraction Vitest test, extending the Plan 05-01 build-gate pattern to a doc surface
 - [Phase ?]: [Phase 05-04]: README Install section rewritten to point at the GitHub release zip (Releases page) / future CWS listing instead of the legacy plain-JS repo-root prototype; no unverified Chrome Load-unpacked UI behavior claims added, per RESEARCH.md Pitfall 5
+- [Phase ?]: [Phase 05-03]: Repository yt-ad-skipper made public under rrijvy on GitHub -- required for GitHub Pages/Releases anonymous reachability, per user-authorized plan
+- [Phase ?]: [Phase 05-03]: Privacy policy's no-data-collection claim explicitly names scripts/scan-network.mjs as its technical backing and names the exact enabled/skipVideoAds storage keys, not a generic settings claim
 
 ### Pending Todos
 
@@ -131,6 +134,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T10:59:02.575Z
-Stopped at: Completed 05-04-PLAN.md
+Last session: 2026-08-14T11:02:29.428Z
+Stopped at: Completed 05-03-PLAN.md
 Resume file: None

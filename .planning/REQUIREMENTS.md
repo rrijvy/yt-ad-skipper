@@ -62,7 +62,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 - [x] **DIST-02**: The store build requests exactly `storage` and `declarativeNetRequest` permissions and one host permission
 - [x] **DIST-03**: The store build contains no `key` field; the local build has one so the extension ID is stable
 - [x] **DIST-04**: The listing description states a single purpose matching what the extension does
-- [ ] **DIST-05**: A privacy disclosure states that no user data is collected or transmitted
+- [x] **DIST-05**: A privacy disclosure states that no user data is collected or transmitted
 - [ ] **DIST-06**: A GitHub release provides an installable zip and Load-unpacked instructions
 - [x] **DIST-07**: `npm run build` produces the store zip and the local unpacked build from the same sources
 
@@ -147,7 +147,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | DIST-02 | Phase 1 | Complete |
 | DIST-03 | Phase 1 | Complete |
 | DIST-04 | Phase 5 | Complete |
-| DIST-05 | Phase 5 | Pending |
+| DIST-05 | Phase 5 | Complete |
 | DIST-06 | Phase 5 | Pending |
 | DIST-07 | Phase 1 | Complete |
 | EXPR-01 | Phase 7 | Pending |
