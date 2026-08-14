@@ -10,6 +10,7 @@ export default defineManifest((env) => {
     manifest_version: 3,
     name: 'YT Ad Skipper',
     version: pkg.version,
+    description: "Automatically skips in-stream video ads on YouTube's watch page.",
     minimum_chrome_version: '111',
     permissions: ['storage', 'declarativeNetRequest'],
     host_permissions: ['*://*.youtube.com/*'],

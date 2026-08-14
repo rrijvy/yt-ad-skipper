@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export const EXPECTED_PERMISSIONS = ['storage', 'declarativeNetRequest'];
 export const EXPECTED_HOST_PERMISSIONS = ['*://*.youtube.com/*'];
+export const EXPECTED_DESCRIPTION = "Automatically skips in-stream video ads on YouTube's watch page.";
 
 export function verify(distDir, { expectKey }) {
   const manifestPath = join(distDir, 'manifest.json');
@@ -24,6 +25,10 @@ export function verify(distDir, { expectKey }) {
   const wantHostPerms = [...EXPECTED_HOST_PERMISSIONS].sort();
   if (JSON.stringify(hostPerms) !== JSON.stringify(wantHostPerms)) {
     errors.push(`${distDir}: host_permissions ${JSON.stringify(hostPerms)} !== expected ${JSON.stringify(wantHostPerms)}`);
+  }
+
+  if (manifest.description !== EXPECTED_DESCRIPTION) {
+    errors.push(`${distDir}: description "${manifest.description}" !== expected "${EXPECTED_DESCRIPTION}"`);
   }
 
   const ruleResources = manifest.declarative_net_request?.rule_resources ?? [];

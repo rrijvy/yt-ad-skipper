@@ -36,4 +36,14 @@ describe('verify-dist', () => {
     const errors = verify('tests/fixtures/dist-samples/invalid-missing-rule-file', { expectKey: true });
     expect(errors.some((e) => e.includes('rule_resources'))).toBe(true);
   });
+
+  it('errors when description does not match the expected purpose sentence', () => {
+    const errors = verify('tests/fixtures/dist-samples/invalid-wrong-description', { expectKey: false });
+    expect(errors.some((e) => e.includes('description'))).toBe(true);
+  });
+
+  it('errors when an icon path does not exist', () => {
+    const errors = verify('tests/fixtures/dist-samples/invalid-missing-icon', { expectKey: true });
+    expect(errors.some((e) => e.includes('icon'))).toBe(true);
+  });
 });
