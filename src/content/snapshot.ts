@@ -9,8 +9,30 @@
  * identity changing (PITFALLS.md: "The <video> element is not stable").
  */
 import { resolve } from './selectors/resolve';
+import { SELECTORS } from './selectors/registry';
 import { deriveVideoIdentity } from './videoIdentity';
 import type { PlayerSnapshot } from '../core/types';
+
+/**
+ * `.ad-showing`/`.ad-interrupting`/`.ytp-live` land on the player element
+ * ITSELF (verified against content.js and FEATURES.md -- "#movie_player
+ * gains the ad-showing class"), so a `player.classList.contains(...)` check
+ * -- not a `querySelector` scoped under `player` -- is what actually finds
+ * them (`Element.querySelector()` never matches its own calling element,
+ * only descendants). Checking every registry candidate (not just index 0)
+ * keeps this faithful to `resolve()`'s own candidate-list contract, since
+ * `adShowingClass` currently has two.
+ *
+ * Selector strings still live only in registry.ts (candidates are read from
+ * `SELECTORS`, stripped of their leading `.`, the same way the test files
+ * already do), and this scopes the check to the real player element instead
+ * of falling back to `document.querySelector`, which could otherwise match
+ * an unrelated element elsewhere on the page carrying the same class name
+ * (WR-02).
+ */
+function playerHasClass(player: Element, candidates: readonly string[]): boolean {
+  return candidates.some((candidate) => player.classList.contains(candidate.slice(1)));
+}
 
 /**
  * Resolves the shared <video> element. Tries a scoped, silent query under
@@ -40,24 +62,20 @@ export function buildSnapshot(
   const playbackRate = video ? video.playbackRate : 1;
   const muted = video ? video.muted : false;
 
-  // Queried from `document`, not `player`: `.ad-showing`/`.ad-interrupting`/
-  // `.ytp-live` land on the player element ITSELF (verified against
-  // content.js and FEATURES.md -- "#movie_player gains the ad-showing
-  // class"), and Element.querySelector() never matches its own calling
-  // element, only descendants. `player` is unused by these two calls as a
-  // result -- querying from `document` (the same root `resolve('player',
-  // document)` itself uses) is what actually finds the class the player
-  // element carries. Rule-1 deviation from this task's literal action text,
-  // which specified `player` as the root for both calls.
-  const adShowing = resolve('adShowingClass', document, { silent: true }).element !== null;
+  // Scoped to `player` itself via classList.contains(), not a `document`-
+  // wide querySelector (WR-02): `.ad-showing`/`.ad-interrupting`/`.ytp-live`
+  // land on the player element ITSELF (verified against content.js and
+  // FEATURES.md -- "#movie_player gains the ad-showing class"), so a
+  // `document`-rooted query risks matching the *first* element anywhere on
+  // the page carrying that exact class name -- a recommendation thumbnail,
+  // a "LIVE" badge, an end-screen overlay -- rather than the real player.
+  const adShowing = playerHasClass(player, SELECTORS.adShowingClass.candidates);
   // Defense-in-depth: either signal alone is sufficient. The liveIndicator
   // class covers the common case; the Number.isFinite(duration) check is
   // the same guard decide() already applies independently (Phase 2,
   // unchanged) -- this is not the sole mechanism protecting a live stream
   // from being seeked.
-  const isLive =
-    resolve('liveIndicator', document, { silent: true }).element !== null ||
-    !Number.isFinite(duration);
+  const isLive = playerHasClass(player, SELECTORS.liveIndicator.candidates) || !Number.isFinite(duration);
 
   return {
     adShowing,
