@@ -12,7 +12,8 @@
     "verify": "node scripts/verify-dist.mjs && node scripts/scan-network.mjs && node scripts/lint-permissions.mjs",
     "typecheck": "tsc --build tsconfig.json",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "keywords": [],
   "author": "",

@@ -25,14 +25,7 @@ export default defineConfig(
     ],
     languageOptions: {
       parserOptions: {
-        projectService: {
-          allowDefaultProject: [
-            '*.ts',
-            'tests/build/*.ts',
-            'tests/core/*.test.ts',
-            'tests/content/selectors/*.test.ts',
-          ],
-        },
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
       globals: { ...globals.browser, ...globals.webextensions },
