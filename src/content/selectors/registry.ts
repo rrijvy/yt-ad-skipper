@@ -51,6 +51,20 @@ export const SELECTORS = {
     criticality: 'degraded',
     lastVerified: '2026-08-14',
   },
+  video: {
+    id: 'video',
+    description: 'The shared <video> element carrying both real content and in-stream ad media',
+    candidates: ['video.html5-main-video'],
+    criticality: 'critical',
+    lastVerified: '2026-08-14',
+  },
+  liveIndicator: {
+    id: 'liveIndicator',
+    description: 'CSS class present on the player during a live broadcast',
+    candidates: ['.ytp-live'],
+    criticality: 'degraded',
+    lastVerified: '2026-08-14',
+  },
 } as const satisfies Record<string, SelectorSpec>;
 
 export type SelectorId = keyof typeof SELECTORS;
