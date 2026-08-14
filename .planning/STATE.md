@@ -5,13 +5,13 @@ milestone_name: milestone
 current_phase: 05
 current_phase_name: first-store-publish-and-github-release
 status: unknown
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-08-14T09:36:41.942Z"
+stopped_at: Completed 05-04-PLAN.md
+last_updated: "2026-08-14T10:59:02.598Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 22
-  completed_plans: 18
+  completed_plans: 19
 ---
 
 # Project State
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-08-14)
 ## Current Position
 
 Phase: 05 (first-store-publish-and-github-release) — EXECUTING
-Plan: 2 of 6
+Plan: 3 of 6
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ Plan: 2 of 6
 | Phase 03-skip-core P07 | 4min | 2 tasks | 1 files |
 | Phase 05 P02 | 8min | 1 tasks | 4 files |
 | Phase 05 P01 | 13min | 2 tasks | 13 files |
+| Phase 05 P04 | 12min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 05-02]: Full icon redesign (new color + new glyph) chosen over palette swap alone -- indigo #4338CA (no red-channel dominance) circle with white video-frame + diagonal-blocked-bar 'no ads' motif, generated deterministically via scripts/generate-icon.py; human sign-off queued as end-of-phase UAT item, not a mid-flight halt
 - [Phase ?]: [Phase 05-01]: Locked purpose sentence "Automatically skips in-stream video ads on YouTube's watch page." as EXPECTED_DESCRIPTION build-time invariant in verify-dist.mjs; every later Phase 5 surface (README, privacy.html, store listing) copies it verbatim
 - [Phase ?]: [Phase 05-01]: Icon paths (icons/icon16.png etc.) in manifest.config.ts resolve relative to project root, reusing the existing repo-root icons/ directory from the plain-JS prototype -- no new production PNGs needed
+- [Phase ?]: [Phase 05-04]: README purpose sentence is now machine-checked against scripts/verify-dist.mjs's EXPECTED_DESCRIPTION via a marker-extraction Vitest test, extending the Plan 05-01 build-gate pattern to a doc surface
+- [Phase ?]: [Phase 05-04]: README Install section rewritten to point at the GitHub release zip (Releases page) / future CWS listing instead of the legacy plain-JS repo-root prototype; no unverified Chrome Load-unpacked UI behavior claims added, per RESEARCH.md Pitfall 5
 
 ### Pending Todos
 
@@ -128,6 +131,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-14T09:36:41.921Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-08-14T10:59:02.575Z
+Stopped at: Completed 05-04-PLAN.md
 Resume file: None

@@ -212,7 +212,7 @@ Notes:
   3. A privacy disclosure at a working public URL states that no user data is collected or transmitted, and the shipped bundle contains nothing capable of contradicting it.
   4. A GitHub release provides an installable zip plus Load-unpacked instructions that a second person can follow to a working install on a clean profile.
 
-**Plans**: 2/6 plans executed
+**Plans**: 3/6 plans executed
 
 Plans:
 **Wave 1**
@@ -223,7 +223,7 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 
 - [ ] 05-03-PLAN.md — Public GitHub repo + pushed codebase + privacy.html live via GitHub Pages
-- [ ] 05-04-PLAN.md — README purpose-sentence consistency gate + accurate Install section
+- [x] 05-04-PLAN.md — README purpose-sentence consistency gate + accurate Install section
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -338,7 +338,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Pure Decision Core and Selector Registry | 3/3 | Complete | 2026-08-14 |
 | 3. Skip Core | 7/7 | In Progress|  |
 | 4. Settings, Popup, and Service Worker | 0/TBD | Not started | - |
-| 5. First Store Publish and GitHub Release | 2/6 | In Progress|  |
+| 5. First Store Publish and GitHub Release | 3/6 | In Progress|  |
 | 6. Network and Cosmetic Layers | 0/TBD | Not started | - |
 | 7. Enforcement Dialog, Detection Experiment, and v1 Close-out | 0/TBD | Not started | - |
 
