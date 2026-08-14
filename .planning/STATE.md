@@ -2,15 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 3
+current_phase: 05
+current_phase_name: first-store-publish-and-github-release
 status: unknown
-stopped_at: Phase 3 code-complete, verification human_needed -- 4 UAT items pending real-browser testing
-last_updated: "2026-08-14T04:19:08.398Z"
+stopped_at: Completed 03-07-PLAN.md
+last_updated: "2026-08-14T09:23:42.249Z"
 progress:
-  total_phases: 7
-  completed_phases: 2
-  total_plans: 16
-  completed_plans: 16
+  total_phases: 4
+  completed_phases: 3
+  total_plans: 22
+  completed_plans: 17
 ---
 
 # Project State
@@ -20,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-08-14)
 
 **Core value:** A YouTube video plays start to finish without an ad interrupting it — reliably, on the watch page, every time.
-**Current focus:** Phase 3 — skip-core
+**Current focus:** Phase 05 — first-store-publish-and-github-release
 
 ## Current Position
 
-Phase: 3
-Plan: 7 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked)
+Phase: 05 (first-store-publish-and-github-release) — EXECUTING
+Plan: 1 of 6
 
 ## Performance Metrics
 
@@ -67,6 +68,7 @@ Plan: 7 of 7 complete (Wave 1 done; Wave 2 — 03-02 through 03-05 — unblocked
 | Phase 03 P03 | 9min | 2 tasks | 3 files |
 | Phase 03-skip-core P06 | 14min | 2 tasks | 5 files |
 | Phase 03-skip-core P07 | 4min | 2 tasks | 1 files |
+| Phase 05 P02 | 8min | 1 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -108,6 +110,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-06]: fixed a real npm run build/verify regression -- lint-permissions.mjs false-positived on chrome.runtime once index.ts finally bundled context.ts's contextAlive(); chrome.runtime is not permission-gated in Chrome's manifest model, so it's now exempted via ALWAYS_AVAILABLE_NAMESPACES
 - [Phase ?]: [Phase 03-07]: Tier 2 fixtured DOM harness (pre-roll/mid-roll/pod scenarios) passed against the existing composition on first write -- kept as permanent regression guards, no composition bug surfaced
 - [Phase ?]: [Phase 03-07]: Four manual-only verifications (SAFE-01 controls, SKIP-06 timing, RESEARCH.md A1 seek-margin, SAFE-06 Premium) embedded as human-check items for end-of-phase harvest into 03-UAT.md, not performed by the executor
+- [Phase ?]: [Phase 05-02]: Full icon redesign (new color + new glyph) chosen over palette swap alone -- indigo #4338CA (no red-channel dominance) circle with white video-frame + diagonal-blocked-bar 'no ads' motif, generated deterministically via scripts/generate-icon.py; human sign-off queued as end-of-phase UAT item, not a mid-flight halt
 
 ### Pending Todos
 

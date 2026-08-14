@@ -58,7 +58,7 @@ Scope was settled during questioning and then corrected against `.planning/resea
 
 ### Distribution
 
-- [ ] **DIST-01**: The extension is published as a Chrome Web Store listing
+- [x] **DIST-01**: The extension is published as a Chrome Web Store listing
 - [x] **DIST-02**: The store build requests exactly `storage` and `declarativeNetRequest` permissions and one host permission
 - [x] **DIST-03**: The store build contains no `key` field; the local build has one so the extension ID is stable
 - [ ] **DIST-04**: The listing description states a single purpose matching what the extension does
@@ -143,7 +143,7 @@ Phase mappings from `.planning/ROADMAP.md` (v1 milestone, 7 phases).
 | ENG-06 | Phase 2 | Complete |
 | ENG-07 | Phase 3 | Complete |
 | ENG-08 | Phase 7 | Pending |
-| DIST-01 | Phase 5 | Pending |
+| DIST-01 | Phase 5 | Complete |
 | DIST-02 | Phase 1 | Complete |
 | DIST-03 | Phase 1 | Complete |
 | DIST-04 | Phase 5 | Pending |
